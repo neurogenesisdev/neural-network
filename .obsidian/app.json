@@ -53,7 +53,7 @@
     "editor:table-col-align-right",
     "editor:configure-toolbar"
   ],
-  "openBehavior": "file:maps/home.md",
+  "openBehavior": "",
   "attachmentFolderPath": "_attachments",
   "newFileLocation": "folder",
   "newFileFolderPath": "_inbox"
