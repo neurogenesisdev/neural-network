@@ -47,6 +47,11 @@ new Pages project `neurogenesis-dev` that replaced `neurogenesis-blog`
 (inherited-unverified — from [[neurogenesis-dev-site]] §1; no zone export
 taken since the one above).
 
+Added 2026-12-13: `mcp-cronometer` CNAME → `<tunnel-UUID>.cfargotunnel.com`, proxied,
+created by `cloudflared tunnel route dns` for the tunnel `netcup-mcp` on netcup-vps
+(inferred from the command; the hostname resolves to Cloudflare and answers, measured
+2026-12-13). Further `mcp-<name>` records are listed in [[cloudflare-tunnel-mcp]].
+
 Removed 2026-09-14: Proton custom-domain set (2 MX `mail`/`mailsec.protonmail.ch`,
 3 `protonmail*._domainkey` CNAMEs, `protonmail-verification=` TXT, Proton SPF,
 `_dmarc p=quarantine`) — the domain was still attached to the Proton account from

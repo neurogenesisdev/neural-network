@@ -3,7 +3,7 @@ type: project
 status: active
 created: 2026-12-13T21:30:00Z
 updated: 2026-12-13T21:30:00Z
-area: "[[areas/health/_index|health]]"
+area: "[[areas/health/_status|health]]"
 due:
 tags: [project, coding, mcp, claude-ai, nutrition]
 ---

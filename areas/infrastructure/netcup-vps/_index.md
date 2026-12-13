@@ -27,6 +27,7 @@ netcup RS 1000 G12, Nuremberg. The phone-first operator host: Claude Code runs h
 | Disk | BIOS/GPT. ext4 `/boot` on `vda2`; btrfs on `vda3` with seven subvolumes: `@`, `@home`, `@srv`, `@containers`, `@log`, `@cache`, `@snapshots`. **No full-disk encryption, by design** — [[20260830-no-luks-on-always-online-vps\|ADR-0021]] |
 | Network | systemd-networkd, static dual-stack; `systemd-resolved` with the stub `resolv.conf` |
 | Tailscale | 1.104.1, node `netcup-vps` = `<TS_IPV4>`. **Version-held** (`apt-mark hold`, 2026-10-29). `tailscale serve` exposes `https://netcup-vps.<tailnet>.ts.net:8443` → `127.0.0.1:5678` (n8n), tailnet only. **Funnel on 443** (since 2026-10-29): six path mounts only (`/mcp`, `/register`, `/authorize`, `/token`, two `/.well-known/oauth-*`) → `127.0.0.1:8422`, the claude.ai vault connector — [[mcp-endpoint]] |
+| Cloudflare Tunnel | Since 2026-12-13 (`measured` from a `dev` session): `cloudflared` 2026.12.0 from Cloudflare's apt repo (`/etc/apt/sources.list.d/cloudflared.list`, a third third-party source; not held), tunnel `netcup-mcp`, `cloudflared-mcp.service`. Publishes `https://mcp-cronometer.neurogenesis.dev` → `127.0.0.1:8432`. **A second public ingress path**, outbound-only from the host, so the nftables input policy is unchanged — [[cloudflare-tunnel-mcp]], decision draft [[adr-tbd-cloudflare-tunnel-for-claude-connectors\|ADR-TBD]] |
 | SSH | Port 22 on the wildcard (ADR-0029), keys only, `PermitRootLogin no`, `AllowUsers luis dev`; config in `/etc/ssh/sshd_config.d/10-hardening.conf`. Host key fingerprints: [[ssh-lockout-recovery]] |
 | Outer ring | netcup panel firewall policy `tailnet-only` — `inherited-unverified`, not rechecked since the rebuild ([[areas/infrastructure/netcup-vps/runbooks/panel-firewall-outer-ring|panel firewall runbook]]) |
 
@@ -38,6 +39,8 @@ netcup RS 1000 G12, Nuremberg. The phone-first operator host: Claude Code runs h
 | `dev` | 1001 | `vault` | SSH (password locked) | The coder. Two permanent Remote Control agents (`vault`, `dev`) plus on-demand ones (since 2026-10-28), Codex, repos under `~dev/code`. No general sudo. Node 22 via mise; mise shims on `PATH` for non-interactive shells from `~/.zshenv` (added 2026-10-23) |
 | `n8n` | 1002 | — (not in `vault`) | nologin | n8n and its Postgres as rootless podman Quadlets |
 | `mcpread` | 1003 | `vault` | nologin | The claude.ai vault connector (since 2026-10-28): read/write `/srv/vault`, read-only `/srv/vaults/code`, both behind an access policy. No sudo, no Claude Code login, own slice (1G), egress fenced by `skuid` — [[mcp-endpoint]] |
+| `cronomcp` | 985 | — (not in `vault`) | nologin | The claude.ai Cronometer connector (since 2026-12-13): `cronometer-mcp.service` on `127.0.0.1:8430` and `cronometer-auth.service` on `127.0.0.1:8432`. No sudo, no slice, no egress or loopback fence yet — [[cronometer-mcp]] |
+| `cloudflared` | 984 | — | nologin | Runs the tunnel `netcup-mcp` (since 2026-12-13). No home — [[cloudflare-tunnel-mcp]] |
 | `root` | 0 | | locked | No SSH. Console access goes through `luis` |
 
 All four users linger. Subuid/subgid ranges: `luis` 100000, `dev` 165536, `n8n` 231072 (65536 each).
