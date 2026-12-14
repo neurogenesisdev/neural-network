@@ -26,9 +26,12 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 
 ## Other
 
-Nothing yet.
+| Build | Card | Status |
+|---|---|---|
+| Personal hub | [[personal-hub]] | planned 2026-12-14; spec written, nothing built |
 
-## Files in this directory (2)
+## Files in this directory (3)
 
 - [[cronometer-voice-logging]] — dictate meals to the Claude app and have them logged in Cronometer
+- [[personal-hub]] — phone-first hub: agent chat, habits, tasks, calendar, morning briefing
 - [[whoop-voice-journal]] — dictate the daily WHOOP journal to the Claude app; agent read and write access to WHOOP
