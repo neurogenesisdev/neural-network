@@ -34,7 +34,7 @@ Provenance: measured 2026-12-13 from a `dev` session without sudo, unless marked
 | Secrets | `/home/cronomcp/.config/cronometer-mcp/` (700, files 600) | `env` (Cronometer email, password, `CRONOMETER_ACCOUNT_TZ`, optional TOTP secret), `password-hash` (`salt:scrypt-64`), `token` (static bearer token), `oauth.db`. `inferred` from the script |
 | Session cache | `/home/cronomcp/.cache/cronometer-mcp/session.json` | Reused so the server does not log in to Cronometer on every start. `inferred` |
 | Public route | [[cloudflare-tunnel-mcp]] | `mcp-cronometer.neurogenesis.dev` → `127.0.0.1:8432` |
-| Passwords | KeePass | The connector sign-in password (32 random characters, shown once by the script) is in KeePass by Luis's statement; entry title not recorded here yet. The Cronometer login is Luis's own |
+| Passwords | KeePass | The connector sign-in password (32 random characters, shown once by the script) is in the entry "Cronometer MCP" (Luis's statement, 2026-12-14). The Cronometer login is Luis's own |
 | Bundle | `/home/dev/code/cronometer-mcp-deploy/` | `setup.sh`, `tunnel.sh`, the three unit files, `README.md`. Installed units are identical to the bundle's |
 
 Both units run `User=cronomcp`, `OnFailure=ntfy-alert@%n.service`, `UMask=0077`,
@@ -81,7 +81,6 @@ Claude Code can use the static token instead:
   fork carries both). The mitigation today is the 32-character random password.
 - [ ] One unused OAuth client named `probe` is in `oauth.db` from acceptance item 4.
 - [ ] No alive check, no memory slice, no egress fence for `cronomcp`.
-- [ ] Record the KeePass entry title here.
 - [ ] Move the units and `setup.sh` into infra-tools (ADR-0040 §4).
 
 ## Care

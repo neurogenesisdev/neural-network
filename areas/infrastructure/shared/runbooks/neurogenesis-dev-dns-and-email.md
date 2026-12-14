@@ -52,6 +52,10 @@ created by `cloudflared tunnel route dns` for the tunnel `netcup-mcp` on netcup-
 (inferred from the command; the hostname resolves to Cloudflare and answers, measured
 2026-12-13). Further `mcp-<name>` records are listed in [[cloudflare-tunnel-mcp]].
 
+Added 2026-12-14: `mcp-whoop`, the same kind of record for the same tunnel (inferred from
+the command; public resolvers return Cloudflare addresses for it and the hostname answers,
+measured 2026-12-14).
+
 Removed 2026-09-14: Proton custom-domain set (2 MX `mail`/`mailsec.protonmail.ch`,
 3 `protonmail*._domainkey` CNAMEs, `protonmail-verification=` TXT, Proton SPF,
 `_dmarc p=quarantine`) — the domain was still attached to the Proton account from

@@ -73,6 +73,11 @@ to its loopback port. Do not move the vault connector.
 - This lane does not yet have the vault connector's loopback fence, limiters or alive check;
   the gaps are listed in [[cloudflare-tunnel-mcp]] and [[cronometer-mcp]].
 
+Amended 2026-12-14: the second connector on the tunnel is [[whoop-mcp]]. It carries health
+data (sleep, recovery, heart rate, journal answers) and its sign-in password through
+Cloudflare in clear. Luis asked for it to be built on this pattern; the per-connector
+weighing named above has not been written down for it.
+
 ## Revisit when
 
 A connector would carry data that must not pass through Cloudflare in clear, or claude.ai

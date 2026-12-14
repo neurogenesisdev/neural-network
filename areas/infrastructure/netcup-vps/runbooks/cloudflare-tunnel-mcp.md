@@ -16,7 +16,7 @@ tags: [runbook, mcp, claude-ai, cloudflare, ingress, systemd, neurogenesis.dev]
 > [!NOTE] Summary
 > One Cloudflare Tunnel publishes every claude.ai custom connector on this host except the
 > vault connector, one subdomain each: `https://mcp-<name>.neurogenesis.dev` → a loopback port.
-> Built 2026-12-13 for [[cronometer-mcp]]; decision draft:
+> Built 2026-12-13 for [[cronometer-mcp]]; [[whoop-mcp]] joined 2026-12-14. Decision draft:
 > [[adr-tbd-cloudflare-tunnel-for-claude-connectors]]. The vault connector stays on Tailscale
 > Funnel ([[mcp-endpoint]]). No inbound port was opened; `cloudflared` dials out.
 > **Kill switch for all tunnel hostnames:** `sudo systemctl stop cloudflared-mcp`.
@@ -54,7 +54,7 @@ Luis ran the script as root; what only root can read is marked `inferred` from t
 | Hostname | Local target | Service | Since |
 |---|---|---|---|
 | `mcp-cronometer.neurogenesis.dev` | `127.0.0.1:8432` | `cronometer-auth.service` — [[cronometer-mcp]] | 2026-12-13 |
-| `mcp-whoop.neurogenesis.dev` | `127.0.0.1:8440` | `whoop-mcp.service` — [[whoop-mcp]] | planned 2026-12-14, not published yet |
+| `mcp-whoop.neurogenesis.dev` | `127.0.0.1:8440` | `whoop-mcp.service` — [[whoop-mcp]] | 2026-12-14 |
 
 Anything else on the tunnel answers `http_status:404` (the catch-all ingress rule, `inferred`).
 
@@ -100,6 +100,11 @@ journalctl -u cloudflared-mcp -n 30      # needs sudo or the adm group
 
 ## Open items
 
+- [ ] A new hostname answers "no such name" until `tunnel.sh` has created its record, and
+  resolvers remember that for up to 30 minutes (the zone's negative-cache time, `measured`
+  2026-12-14: the VPS's own resolver still failed `mcp-whoop` after public resolvers had it).
+  Do not request `https://mcp-<name>…` before running `tunnel.sh`.
+
 - [ ] No alive check. `mcpread-alive.timer` covers only the vault connector; a tunnel that is
   up but not routing raises no alert.
 - [ ] `cloudflared` is not version-held and updates with `unattended-upgrades` only if its
@@ -115,4 +120,6 @@ journalctl -u cloudflared-mcp -n 30      # needs sudo or the adm group
 - [[adr-tbd-cloudflare-tunnel-for-claude-connectors]] — the decision draft
 - [[mcp-endpoint]] — the vault connector on Funnel, and the hardening this lane lacks
 - [[cronometer-mcp]] — the first connector on the tunnel
+- [[whoop-mcp]] — the second (2026-12-14); its server does its own OAuth, so the hostname
+  maps straight to the MCP server's port
 - [[projects/coding/_index|projects/coding]] — what the connectors are for

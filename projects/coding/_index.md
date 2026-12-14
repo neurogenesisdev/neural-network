@@ -21,7 +21,7 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 | Connector | Card | Runs as | Status |
 |---|---|---|---|
 | Cronometer | [[cronometer-voice-logging]] | [[cronometer-mcp]] | working since 2026-12-13 |
-| WHOOP | [[whoop-voice-journal]] | [[whoop-mcp]] | scripted 2026-12-14, not deployed yet |
+| WHOOP | [[whoop-voice-journal]] | [[whoop-mcp]] | working since 2026-12-14 |
 | Vault (`netcup vaults`) | — | [[mcp-endpoint]] | working since 2026-10-29; on Tailscale Funnel, not the tunnel |
 
 ## Other
