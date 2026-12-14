@@ -21,12 +21,14 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 | Connector | Card | Runs as | Status |
 |---|---|---|---|
 | Cronometer | [[cronometer-voice-logging]] | [[cronometer-mcp]] | working since 2026-12-13 |
+| WHOOP | [[whoop-voice-journal]] | [[whoop-mcp]] | scripted 2026-12-14, not deployed yet |
 | Vault (`netcup vaults`) | — | [[mcp-endpoint]] | working since 2026-10-29; on Tailscale Funnel, not the tunnel |
 
 ## Other
 
 Nothing yet.
 
-## Files in this directory (1)
+## Files in this directory (2)
 
 - [[cronometer-voice-logging]] — dictate meals to the Claude app and have them logged in Cronometer
+- [[whoop-voice-journal]] — dictate the daily WHOOP journal to the Claude app; agent read and write access to WHOOP

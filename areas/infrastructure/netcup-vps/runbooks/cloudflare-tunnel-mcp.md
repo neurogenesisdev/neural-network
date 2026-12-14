@@ -54,6 +54,7 @@ Luis ran the script as root; what only root can read is marked `inferred` from t
 | Hostname | Local target | Service | Since |
 |---|---|---|---|
 | `mcp-cronometer.neurogenesis.dev` | `127.0.0.1:8432` | `cronometer-auth.service` — [[cronometer-mcp]] | 2026-12-13 |
+| `mcp-whoop.neurogenesis.dev` | `127.0.0.1:8440` | `whoop-mcp.service` — [[whoop-mcp]] | planned 2026-12-14, not published yet |
 
 Anything else on the tunnel answers `http_status:404` (the catch-all ingress rule, `inferred`).
 
