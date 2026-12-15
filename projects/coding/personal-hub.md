@@ -35,8 +35,8 @@ calendar, briefing. Other features are added when I miss them in use.
 - Authority: Cronometer, WHOOP, habits, tasks and my own calendar events are done and
   reported. Deleting, and events with other people, need my tap. Mail is out of scope.
 - The habit and task blocks on [[home]] retire once the hub is in daily use.
-- Budget: Claude Max 5x; its monthly API credit (assumed 100 USD, needs a linked Console
-  organisation, not yet verified) plus 50–100 USD of my own to start.
+- Budget: Claude Max 5x; its API credit (99.99 USD claimed 2026-12-15 on the existing Console
+  organisation; whether it renews monthly is not yet seen) plus 50–100 USD of my own to start.
 
 ## Success Criteria
 
@@ -50,7 +50,10 @@ calendar, briefing. Other features are added when I miss them in use.
 ### Next Actions
 
 - [ ] Start the permanent thread: exit the planning chat, then `cc-new dev hub`.
-- [ ] Link a Console organisation to the Max plan and confirm the API credit.
+- [x] Link a Console organisation to the Max plan and confirm the API credit. Done 2026-12-15: 99.99 USD promotional credit claimed; workspace `neurogenesis-hub` created.
+- [x] Create an API key in the `neurogenesis-hub` workspace; store it in the password manager (it goes into `/etc/credstore` at deployment). Done 2026-12-15: key `neurogenesis-hub`, recreated the same day with expiry 2027-06-15; KeePass entry updated.
+- [ ] Rotate the `neurogenesis-hub` API key before it expires on 2027-06-15, or at once if the server or the password manager is ever suspected of exposure. Rotation = new key in the same workspace, replace the credstore entry, restart the hub, delete the old key.
+- [x] Spend limits set 2026-12-15: 100 USD a month on the organisation and on the `neurogenesis-hub` workspace.
 - [ ] Record 20 utterances (German, English, mixed) for the transcription A/B test.
 - [ ] Leave Tailscale always-on on the Pixel for a few days and watch the battery.
 
