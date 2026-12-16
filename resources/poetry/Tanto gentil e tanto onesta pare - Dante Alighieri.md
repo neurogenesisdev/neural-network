@@ -13,7 +13,6 @@ che dà per li occhi una dolcezza al core,
 che ‘ntender non la può chi no la prova;
 
 e par che de la sua labbia si mova
-
 uno spirito soave pien d’amore,
 che va dicendo a l’anima: Sospira.
 
