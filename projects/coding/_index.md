@@ -28,7 +28,7 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 
 | Build | Card | Status |
 |---|---|---|
-| Personal hub | [[personal-hub]] | planned 2026-12-14; spec written, nothing built |
+| Personal hub | [[personal-hub]] | first preview built 2026-12-17 (habits, tasks, chat), not deployed |
 
 ## Files in this directory (3)
 
