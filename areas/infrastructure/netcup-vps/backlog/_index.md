@@ -18,6 +18,7 @@ build-out, which is a project (see the plan in `arch-thinkpad/_scratch/`).
 
 | Item | Priority | Area | Summary |
 |------|----------|------|---------|
+| [[local-access-exceptions]] | medium | security | Proposal 2026-12-18: a test that an exception to a containment fence has to pass, after the hub's account was let through to the vault gateway, and six candidate exceptions (hub deleting vault notes, `dev` reading its services' logs, `dev` triggering installs, scratch clean-up, GitHub CLI, further local services). Needs a decision record |
 | [[mcp-read-access-from-desktop]] | medium | tooling | Claude chats (incl. phone app, laptop off) read VPS vault mirrors + inbox via a remote MCP connector: read-only principal `mcpread`, Tailscale Funnel, OAuth required. First public-facing service — ADR first. Requested "very soon" 2026-09-15, ≈ 3–4 h |
 | [[netcup-collector]] | medium | vault | No `collect.sh`, so no `state/`. Every claim in this folder is a point-in-time measurement nothing will re-verify — including `systemctl is-enabled nftables`, which ADR-0029 now depends on |
 | [[apparmor-baseline]] | medium | security | Debian ships the framework; nothing here enforces a profile. The RHEL alternative rejected in [[../decisions/20260830-debian-over-rhel-family\|ADR-0024]] would have arrived with SELinux enforcing — that delta is unpaid |

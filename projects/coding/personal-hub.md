@@ -87,7 +87,11 @@ calendar, briefing. Other features are added when I miss them in use.
 - [ ] Morning briefing (ntfy), then the mic button, then the Android app with two widgets and share-to-hub.
 - [ ] Design pass in one go: double "Today" headings, the gap between "All day" and the title, faint secondary text, the label "Not saved. Task changed"; a weekly agenda modelled on the leading calendar apps.
 - [ ] Go through the apps on my PC and phone for further things to connect.
-- [ ] Records: first commit in the repo, `spec.md` brought up to date, a decision record (ADR-TBD) for the stack and the changes from the first plan, [[mcp-endpoint]] amended for the firewall rule, [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton Bridge.
+- [x] Records, done 2026-12-18: first commit in the repo, `spec.md` rewritten to match the build with the catalogue of possibilities as its "Later" section, [[mcp-endpoint]] amended for the firewall rule, proposal [[local-access-exceptions]] filed.
+- [ ] Private GitHub repository and deploy key for the hub (I create both; per-repository keys, ADR-0034), then the first push.
+- [ ] Decide on [[local-access-exceptions]].
+- [ ] Records still open: a decision record (ADR-TBD) for the stack and the changes from the first plan; [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton Bridge.
+- [ ] Next build: morning briefing and evening check-in (spec flows 8 and 9).
 - [ ] Later, when missed: delete button for uploaded files, summaries in `_generated/hub/`, confirmation cards, streaks, the hub's own connector for the Claude app.
 - [x] Link a Console organisation to the Max plan and confirm the API credit. Done 2026-12-15: 99.99 USD promotional credit claimed; workspace `neurogenesis-hub` created.
 - [x] Create an API key in the `neurogenesis-hub` workspace; store it in the password manager (it goes into `/etc/credstore` at deployment). Done 2026-12-15: key `neurogenesis-hub`, recreated the same day with expiry 2027-06-15; KeePass entry updated.

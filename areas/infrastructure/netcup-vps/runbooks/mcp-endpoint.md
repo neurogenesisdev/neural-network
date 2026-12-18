@@ -70,6 +70,17 @@ shows up as `EACCES`. That is expected: the kernel answers before the policy doe
 **Network.** The `/etc/nftables.conf` output chain has two kinds of rule.
 - Before the established and loopback accepts: `oif lo tcp dport { 8420, 8422 } meta skuid
   != { root, mcpread } drop`.
+  **Amended 2026-12-18:** the rule is now two, so that the personal hub's account reaches
+  the gateway but not the sign-in server (`measured` 2026-12-18 in `/etc/nftables.conf`):
+  `oif lo tcp dport 8422 meta skuid != { "root", "mcpread" } counter drop` and
+  `oif lo tcp dport 8420 meta skuid != { "root", "mcpread", "hub" } counter drop`.
+  Written by `/home/dev/code/hub-deploy/vault/setup.sh` (`remove` restores the single rule;
+  backup under `/root/nftables.conf.bak-*`). This is an exception for one named account and
+  one port: the gateway itself has no login, so whoever passes this rule gets all 34 tools
+  under the gateway's policy. What the hub's agent may do with them is narrowed in the hub
+  ([[hub-service]]). Acceptance check 2 below still holds for `dev`, `luis` and `n8n`; that
+  `hub` passes is shown by the hub's chat working with the vault (Luis's statement,
+  2026-12-18). Further exceptions of this kind: [[local-access-exceptions]].
 - Drops for `skuid mcpread` to RFC 1918, 169.254/16 and 100.64/10, and for IPv6 to
   `fc00::/7` and `fe80::/10`.
 
