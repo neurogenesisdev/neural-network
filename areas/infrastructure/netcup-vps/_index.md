@@ -41,6 +41,8 @@ netcup RS 1000 G12, Nuremberg. The phone-first operator host: Claude Code runs h
 | `mcpread` | 1003 | `vault` | nologin | The claude.ai vault connector (since 2026-10-28): read/write `/srv/vault`, read-only `/srv/vaults/code`, both behind an access policy. No sudo, no Claude Code login, own slice (1G), egress fenced by `skuid` — [[mcp-endpoint]] |
 | `cronomcp` | 985 | — (not in `vault`) | nologin | The claude.ai Cronometer connector (since 2026-12-13): `cronometer-mcp.service` on `127.0.0.1:8430` and `cronometer-auth.service` on `127.0.0.1:8432`. No sudo, no slice, no egress or loopback fence yet — [[cronometer-mcp]] |
 | `whoopmcp` | 983 | — (not in `vault`) | nologin | The claude.ai WHOOP connector (since 2026-12-14): `whoop-mcp.service` on `127.0.0.1:8440`, with its own OAuth sign-in and a private Node 24 in its home. No sudo, no slice, no egress fence yet — [[whoop-mcp]] |
+| `hub` | 982 | — (not in `vault`) | nologin | The personal hub (since 2026-12-17): `hub.service`, no network port, reached through `tailscale serve` on 8444 inside the tailnet. May connect to the vault gateway on `127.0.0.1:8420` (firewall rule, since 2026-12-18). No sudo — [[hub-service]] |
+| `proton-bridge` | 981 | — | nologin | Proton Mail Bridge for the hub (since 2026-12-18): `proton-bridge.service`, IMAP on `127.0.0.1:1143` only, sending port blocked — [[hub-service]] |
 | `cloudflared` | 984 | — | nologin | Runs the tunnel `netcup-mcp` (since 2026-12-13). No home — [[cloudflare-tunnel-mcp]] |
 | `root` | 0 | | locked | No SSH. Console access goes through `luis` |
 
