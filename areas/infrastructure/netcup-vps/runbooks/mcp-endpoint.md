@@ -74,7 +74,7 @@ shows up as `EACCES`. That is expected: the kernel answers before the policy doe
   the gateway but not the sign-in server (`measured` 2026-12-18 in `/etc/nftables.conf`):
   `oif lo tcp dport 8422 meta skuid != { "root", "mcpread" } counter drop` and
   `oif lo tcp dport 8420 meta skuid != { "root", "mcpread", "hub" } counter drop`.
-  Written by `/home/dev/code/hub-deploy/vault/setup.sh` (`remove` restores the single rule;
+  Written by `/home/dev/code/hub/deploy/vault/setup.sh` (`remove` restores the single rule;
   backup under `/root/nftables.conf.bak-*`). This is an exception for one named account and
   one port: the gateway itself has no login, so whoever passes this rule gets all 34 tools
   under the gateway's policy. What the hub's agent may do with them is narrowed in the hub

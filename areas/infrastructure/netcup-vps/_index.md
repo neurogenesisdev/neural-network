@@ -142,6 +142,7 @@ A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`
 | Where | Repository | Key |
 |---|---|---|
 | `~dev/code/neurogenesis-dev` | `neurogenesisdev/neurogenesis-dev`, branch `main` | `site-deploy`, via SSH host alias `github-site` |
+| `~dev/code/hub` | `neurogenesisdev/neurogenesis-hub` (private), branch `main` | `github-hub` deploy key with write access, via SSH host alias `github-hub` (since 2026-12-18) |
 | `/opt/infra-tools` (as `luis`) | `neurogenesisdev/infra-tools` | `infra-tools-deploy`, via SSH host alias `github-infra-tools` |
 | `/var/lib/vault-git` (as `luis`) | `neurogenesisdev/neural-network` (the vault) | `vault-deploy`, write, via SSH host alias `github-vault` (since 2026-10-28) |
 | `~luis/src/obsidian-remote-mcp` | `neurogenesisdev/obsidian-remote-mcp` (private): the connector fork, branch `local/netcup` and tag `v1.5.0` | `obsidian-mcp-deploy`, write, via SSH host alias `github-obsidian-mcp` (since 2026-10-30) |

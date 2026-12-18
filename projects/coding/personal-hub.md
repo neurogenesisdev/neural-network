@@ -88,7 +88,7 @@ calendar, briefing. Other features are added when I miss them in use.
 - [ ] Design pass in one go: double "Today" headings, the gap between "All day" and the title, faint secondary text, the label "Not saved. Task changed"; a weekly agenda modelled on the leading calendar apps.
 - [ ] Go through the apps on my PC and phone for further things to connect.
 - [x] Records, done 2026-12-18: first commit in the repo, `spec.md` rewritten to match the build with the catalogue of possibilities as its "Later" section, [[mcp-endpoint]] amended for the firewall rule, proposal [[local-access-exceptions]] filed.
-- [ ] Private GitHub repository and deploy key for the hub (I create both; per-repository keys, ADR-0034), then the first push.
+- [x] Private GitHub repository `neurogenesisdev/neurogenesis-hub` with its own deploy key (ADR-0034); first push 2026-12-18. The deploy scripts moved into the repo as `deploy/`.
 - [ ] Decide on [[local-access-exceptions]].
 - [ ] Records still open: a decision record (ADR-TBD) for the stack and the changes from the first plan; [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton Bridge.
 - [ ] Next build: morning briefing and evening check-in (spec flows 8 and 9).
@@ -106,7 +106,7 @@ calendar, briefing. Other features are added when I miss them in use.
 
 ## Resources
 
-- Repo: `/home/dev/code/hub` (`spec.md`); deploy bundle `/home/dev/code/hub-deploy/`
+- Repo: `/home/dev/code/hub` (`spec.md`); deploy bundle `/home/dev/code/hub/deploy/`
 - [[hub-service]] — how it is installed, what it reaches, keys, kill switch
 - [[cronometer-voice-logging]], [[whoop-voice-journal]] — the connectors the hub's agent uses
 - [[cloudflare-tunnel-mcp]] — how the hub's connector will be published

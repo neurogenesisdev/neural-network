@@ -21,7 +21,7 @@ tags: [runbook, mcp, claude-ai, containment, credentials]
 > (through the existing gateway), the web (search and page reading, run at Anthropic) and my
 > employer's shift portal. Purpose and decisions: [[personal-hub]].
 > **Kill switch:** `sudo systemctl stop hub`. Proton only: `sudo systemctl stop proton-bridge`.
-> **Install or update:** `sudo bash /home/dev/code/hub-deploy/setup.sh`.
+> **Install or update:** `sudo bash /home/dev/code/hub/deploy/setup.sh`.
 
 Provenance: `measured` 2026-12-18 from a `dev` session without sudo: both users and their
 uids, that `hub.service`, `proton-bridge.service` and `hub-backup.timer` are enabled and
@@ -37,7 +37,7 @@ the installed unit equals the bundle's apart from the host name. `dev` cannot re
 |---|---|---|
 | Principal | `hub`, uid 982 | System user, `nologin`, not in `vault`, no sudo |
 | Code | `/home/dev/code/hub` | TypeScript, SvelteKit with the Node adapter, SQLite. Local Git repository without commits so far (2026-12-18). `spec.md` there is behind the build |
-| Bundle | `/home/dev/code/hub-deploy/` | `setup.sh`, `build.sh`, `hub.service`, `backup.mjs`, `hub-backup.*`, `README.md`, and the folders `proton/`, `vault/`, `persoplaner/` |
+| Bundle | `/home/dev/code/hub/deploy/` | `setup.sh`, `build.sh`, `hub.service`, `backup.mjs`, `hub-backup.*`, `README.md`, and the folders `proton/`, `vault/`, `persoplaner/` |
 | Program | `/opt/hub/current` → `/opt/hub/releases/<date-time>` | Root owned, so neither `dev` nor `hub` can change what runs. This release and the two before are kept. Built by `dev` in a staging folder, copied by root; nothing from the repository runs as root |
 | Service | `hub.service` | No network port. Listens on the socket `/run/hub/hub.sock` (folder mode 700), which only root and `hub` can open. Sandboxed (`ProtectSystem=strict`, `ProtectHome`, `/srv`, `/etc/credstore` and `/root` inaccessible, no capabilities), `MemoryMax=800M`, `OnFailure=ntfy-alert@%n` |
 | Address | `tailscale serve --https=8444` → the socket | Tailnet only. 443 and 8443 were taken. Listener on the Tailscale addresses only (`measured`) |
@@ -57,7 +57,7 @@ Every original is in KeePass (Luis's statement). No key is in the vault or the r
 | `hub-proton-key` | Bridge's own login for mail programs and its certificate. Not the Proton password | Written by `proton/setup.sh` |
 | `hub-shifts-key` | Shift portal e-mail and password, one per line | Typed into `setup.sh` |
 
-Asking for the typed keys again: `sudo bash /home/dev/code/hub-deploy/setup.sh --new-keys`.
+Asking for the typed keys again: `sudo bash /home/dev/code/hub/deploy/setup.sh --new-keys`.
 
 ## What the agent can reach, and the limits
 
@@ -89,7 +89,7 @@ stored chat afterwards. This is enforced in code, not only asked of the model.
 |---|---|---|
 | Principal | `proton-bridge`, uid 981 | System user, `nologin` |
 | Service | `proton-bridge.service` | Bridge 3.27.2, headless. IMAP on `127.0.0.1:1143` only (`measured`). Its sending port is blocked by the unit (`SocketBindDeny`), so nothing on this machine can send Proton mail through it |
-| Bundle | `/home/dev/code/hub-deploy/proton/` | `setup.sh` (install, sign-in, update), the unit, `check.py` |
+| Bundle | `/home/dev/code/hub/deploy/proton/` | `setup.sh` (install, sign-in, update), the unit, `check.py` |
 
 - Signing in is interactive: `proton/setup.sh` opens Bridge's own prompt, I type `login`, my
   Proton address, password and second factor there, then `exit`.
@@ -108,7 +108,7 @@ gateway, and the firewall decides who may. `vault/setup.sh` split the gateway ru
     oif lo tcp dport 8420 meta skuid != { "root", "mcpread", "hub" } counter drop
 
 So `hub` reaches the gateway (8420) but not the sign-in server (8422). Undo:
-`sudo bash /home/dev/code/hub-deploy/vault/setup.sh remove`. The script keeps a copy of the
+`sudo bash /home/dev/code/hub/deploy/vault/setup.sh remove`. The script keeps a copy of the
 old file under `/root/nftables.conf.bak-*`. [[mcp-endpoint]] still describes the single rule
 and needs this amendment.
 
@@ -123,7 +123,7 @@ the shifts out of it and signs out. At most one visit per month every five minut
   the file, asks for the portal e-mail and password again and removes it.
 - If the portal changes its page, the reader fails with "needs an update" instead of guessing.
 - `persoplaner/probe.py` saves a signed-in sample page for rebuilding the reader. Run as
-  myself: `sudo cat /home/dev/code/hub-deploy/persoplaner/probe.py | python3 -I -`. It writes
+  myself: `sudo cat /home/dev/code/hub/deploy/persoplaner/probe.py | python3 -I -`. It writes
   to `/tmp/persoplaner-sample/`, which every account can read: delete it afterwards.
 
 ## Checks
@@ -134,7 +134,7 @@ the shifts out of it and signs out. At most one visit per month every five minut
 
 `setup.sh` ends with its own checks (service answers, address is tailnet only, each
 connection). A new version that does not start is replaced by the one before automatically.
-Back to the version before by hand: `sudo bash /home/dev/code/hub-deploy/setup.sh rollback`.
+Back to the version before by hand: `sudo bash /home/dev/code/hub/deploy/setup.sh rollback`.
 
 Restore the database: `systemctl stop hub`, put the copy at `/var/lib/hub/hub.db` (owner
 `hub`, mode 600), delete `hub.db-wal` and `hub.db-shm`, `systemctl start hub`.
