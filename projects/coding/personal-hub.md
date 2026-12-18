@@ -14,8 +14,8 @@ tags: [project, coding, mcp, claude-ai]
 > A private, phone-first hub: an agent chat by dictation or text, with my habits, tasks and
 > calendar on one screen and a morning briefing. Installed on netcup-vps 2026-12-17/18 and in
 > use from the phone's browser: chat, habits, tasks, agenda, Google Calendar, Gmail, Proton
-> Mail, the vault, web search and my work shifts. Not built yet: the morning briefing, the
-> mic button and the Android app with its widgets. This card owns purpose and links;
+> Mail, the vault, web search, my work shifts, the morning briefing and the evening check-in
+> with browser notifications. Not built yet: the mic button and the Android app with its widgets. This card owns purpose and links;
 > operations are in [[hub-service]]; the spec is `spec.md` in the repo (behind the build).
 
 ## Goal
@@ -91,7 +91,10 @@ calendar, briefing. Other features are added when I miss them in use.
 - [x] Private GitHub repository `neurogenesisdev/neurogenesis-hub` with its own deploy key (ADR-0034); first push 2026-12-18. The deploy scripts moved into the repo as `deploy/`.
 - [ ] Decide on [[local-access-exceptions]].
 - [ ] Records still open: a decision record (ADR-TBD) for the stack and the changes from the first plan; [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton Bridge.
-- [ ] Next build: morning briefing and evening check-in (spec flows 8 and 9).
+- [x] Morning briefing and evening check-in, built and tried on request 2026-12-18.
+- [ ] Watch the first scheduled runs (22:30, then the morning) and tune length and tone.
+- [ ] Decide the morning time (09:00 is a placeholder).
+- [ ] Next build: the Android app with two widgets and share-to-hub, in a fresh session.
 - [ ] Later, when missed: delete button for uploaded files, summaries in `_generated/hub/`, confirmation cards, streaks, the hub's own connector for the Claude app.
 - [x] Link a Console organisation to the Max plan and confirm the API credit. Done 2026-12-15: 99.99 USD promotional credit claimed; workspace `neurogenesis-hub` created.
 - [x] Create an API key in the `neurogenesis-hub` workspace; store it in the password manager (it goes into `/etc/credstore` at deployment). Done 2026-12-15: key `neurogenesis-hub`, recreated the same day with expiry 2027-06-15; KeePass entry updated.
@@ -158,3 +161,17 @@ calendar, briefing. Other features are added when I miss them in use.
 - Every feature went through an independent review before I installed it; findings were
   fixed first. 129 automated tests.
 - Known and unrelated: `vault-drift.service` has been failing since the vault merge.
+- Morning briefing and evening check-in (22:30 daily, the same on work days and days off).
+  Tried both on request: they address me directly and the length is fine. The check-in
+  nudges me to journal, mark habits and log food; it stays silent when nothing is open.
+- Notifications now come through the browser (Web Push) instead of ntfy, which I want kept
+  for important server notices only. Works in Firefox on the Pixel once vibration was
+  switched on in Firefox's Android notification settings.
+- Mail: I switched off the ntfy step of the n8n Gmail classifier. n8n keeps labelling; the
+  hub's agent reads the labels and reminds me of payments and demands in the briefing.
+- Repo pushed to GitHub (`neurogenesisdev/neurogenesis-hub`, private, own deploy key); the
+  deploy scripts moved into the repo as `deploy/`.
+- Unrelated fixes the same day: the nightly vault drift alert (three files of my agent
+  setup had been edited in place; checksums re-recorded, then released as 0.1.5 for `luis`
+  and `dev`), and fewer permission prompts for `dev` sessions (`systemctl` asks only for
+  verbs that change something; the blanket `rm` rule is gone).

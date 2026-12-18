@@ -36,7 +36,7 @@ the installed unit equals the bundle's apart from the host name. `dev` cannot re
 | Piece | Where | Notes |
 |---|---|---|
 | Principal | `hub`, uid 982 | System user, `nologin`, not in `vault`, no sudo |
-| Code | `/home/dev/code/hub` | TypeScript, SvelteKit with the Node adapter, SQLite. Local Git repository without commits so far (2026-12-18). `spec.md` there is behind the build |
+| Code | `/home/dev/code/hub` | TypeScript, SvelteKit with the Node adapter, SQLite. Remote `neurogenesisdev/neurogenesis-hub` (private) since 2026-12-18. `spec.md` there describes the build |
 | Bundle | `/home/dev/code/hub/deploy/` | `setup.sh`, `build.sh`, `hub.service`, `backup.mjs`, `hub-backup.*`, `README.md`, and the folders `proton/`, `vault/`, `persoplaner/` |
 | Program | `/opt/hub/current` → `/opt/hub/releases/<date-time>` | Root owned, so neither `dev` nor `hub` can change what runs. This release and the two before are kept. Built by `dev` in a staging folder, copied by root; nothing from the repository runs as root |
 | Service | `hub.service` | No network port. Listens on the socket `/run/hub/hub.sock` (folder mode 700), which only root and `hub` can open. Sandboxed (`ProtectSystem=strict`, `ProtectHome`, `/srv`, `/etc/credstore` and `/root` inaccessible, no capabilities), `MemoryMax=800M`, `OnFailure=ntfy-alert@%n` |
@@ -56,6 +56,8 @@ Every original is in KeePass (Luis's statement). No key is in the vault or the r
 | `hub-calendar-key`, `hub-gmail-key` | Google sign-ins (client, secret, refresh token) for Calendar and Gmail | Made with `sudo -iu dev /home/dev/code/hub/google-login.sh calendar` (or `mail`), then typed into `setup.sh` |
 | `hub-proton-key` | Bridge's own login for mail programs and its certificate. Not the Proton password | Written by `proton/setup.sh` |
 | `hub-shifts-key` | Shift portal e-mail and password, one per line | Typed into `setup.sh` |
+| `hub-push-key` | The key that signs the hub's browser notifications (Web Push). No original elsewhere: if lost, `setup.sh` makes a new one and each browser registers again | Made by `setup.sh` with openssl |
+| `hub-ntfy-topic` | A random ntfy topic of the hub's own, apart from the server's alert topic | Made by `setup.sh`, printed once (`sudo cat /etc/credstore/hub-ntfy-topic`) |
 
 Asking for the typed keys again: `sudo bash /home/dev/code/hub/deploy/setup.sh --new-keys`.
 
@@ -82,6 +84,32 @@ Text by strangers (a mail, a web page, a note under `_inbox/n8n/` or `_inbox/fro
 for the rest of that turn the agent can only read and add (a task, an event, a draft, a
 daily-note entry, a note `_inbox/from-mail-<title>.md`), and the text is removed from the
 stored chat afterwards. This is enforced in code, not only asked of the model.
+
+## Morning briefing and evening check-in
+
+The hub starts two agent turns a day by itself (settings in `deploy/hub.service`):
+`HUB_MORNING_AT=09:00` (placeholder) and `HUB_EVENING_AT=22:30`, local time; empty switches
+one off. The same two can be made at any time from the chat header ("Briefing", "Check-in").
+
+- A scheduled run has reading tools only, no web, no files and no mail attachments, at most
+  14 steps and 1 USD. It runs at most once a day per kind, also after a failure or restart
+  (table `scheduled_runs`), and is skipped if the hub was down for more than two hours past
+  its time.
+- The result becomes a new chat. The evening run sends nothing when nothing is open.
+- Mail: the n8n Gmail classifier keeps labelling ([[automations-stage-2]] §2.9); its ntfy
+  step was switched off on 2026-12-18 (Luis). The agent reads the labels `Actions/Pay`,
+  `Actions/Reply` and `Topics/Official` and decides what to pass on.
+
+## Notifications
+
+Through Web Push to each browser that registered ("Notes off" in the chat header; a test note
+proves it). The note is encrypted for that browser and carries only a fixed line and the
+link into the chat. If a browser does not take it, or none is registered, the same line goes
+to the hub's own ntfy topic. The server's alert topic is not used by the hub.
+
+- `measured` 2026-12-18 on the Pixel in Firefox (Luis): registration, test note, tap opens
+  the chat. Firefox's own Android notification settings decide sound and vibration.
+- Registered browsers: table `push_subscriptions` (at most ten; the oldest makes way).
 
 ## Proton Mail Bridge
 
@@ -141,8 +169,7 @@ Restore the database: `systemctl stop hub`, put the copy at `/var/lib/hub/hub.db
 
 ## Open
 
-- The repository has no commits yet.
-- `spec.md` and [[mcp-endpoint]] are behind what is installed.
+- Morning time is a placeholder; the first scheduled runs (22:30 on 2026-12-18, 09:00 after) are not yet observed.
 - No decision record yet for the stack and for leaving the first plan (address, Agent SDK,
   Caddy): to be drafted as ADR-TBD.
 - Rotate the Claude API key before 2027-06-15.
