@@ -42,7 +42,7 @@ related:
   → **Callback Wed 23.12, 10:30** (in calendar). Decide X/Y amounts
     first; don't pay money needed to live until 10.01. salary
 - **Finanzamt** (069 2545 2545): Fragebogen steuerliche Erfassung
-  overdue since 11.12. → [CONFIRM: called today / still open]
+  overdue since 11.12. → called today; extension request forwarded (see update below)
 - **Towing (car F LG 1618)**: NOT called → tomorrow
 
 ## Open tasks
@@ -81,3 +81,36 @@ related:
 ## Watch for
 - Yellow envelope / Mahnbescheid (esp. Telekom/PAIR → court):
   2-week deadline for Widerspruch, bring to Schuldnerberatung immediately
+
+## Update 21.12.2026, afternoon
+
+### Finanzamt Frankfurt (Fragebogen steuerliche Erfassung, Frist was 11.12.)
+- Called 069 2545 2545 (Servicestelle, not FA Frankfurt directly);
+  extension request forwarded to FA Frankfurt, confirmed it will go through
+- ELSTER account already active (ElsterSecure 2FA set up)
+- Form: "Fragebogen zur steuerlichen Erfassung für Einzelunternehmen"
+- Plan: fill out in quiet minutes at work, save drafts
+  ("Zwischenspeichern"), review together with Claude BEFORE submitting
+- Notes from call:
+  - Kleinunternehmerregelung (§ 19 UStG): no USt if Umsatz ≤ 25.000 €
+    in prior year → tick it
+  - Gewerbesteuer: Freibetrag 24.500 € GEWINN (not Umsatz)
+- TODO: submit Fragebogen this week (target: by 27.12.)
+
+### Sparkasse Heidelberg (P-Konto / AOK-Pfändung)
+- Frau Tresl not reachable; callback re-booked (within ~24 h)
+- App message with P-Konto request already in her inbox (sent 21.12.,
+  = written request, starts bank's 4-business-day conversion duty)
+- Pfändung facts (from bank):
+  - AOK letter sent 26.11.2026
+  - Pfändung received by Sparkasse 30.11.2026
+  - Active since 01.12.2026, ~1.100 € blocked
+- DEADLINE: P-Konto within 1 month of 30.11. for retroactive protection
+  → ~30.12., but banks closed 24.–26.12. → **must be settled by Wed 23.12.**
+- TODO tomorrow 22.12., 8:00:
+  1. Check Sparkasse app → Service for "P-Konto beantragen" form
+  2. Call 06221 5110: request conversion today/tomorrow, cite
+     written request 21.12. + Pfändung 30.11. + holiday closure
+  3. Ask: retroactive release of the 1.100 €? Drittschuldnererklärung
+     sent to AOK? PayPal rejections caused by Pfändung?
+- AOK callback Wed 23.12., 10:30 stays → do P-Konto first
