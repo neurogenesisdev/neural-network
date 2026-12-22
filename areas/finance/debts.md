@@ -32,6 +32,10 @@ tags: [budget]
 | Klarna | 426.34 (Kleinanzeigen) + 392 (Lagerbox) Aug 26 (letter) | instalments? | ? | check open Klarna account |
 | RMV | 2 × 58 bounced Sep/Nov 25 (letter) | Handyticket | none | probably Mahnung outstanding |
 | Ffm Art of Boxing | 105 bounced Nov 25 (letter) | gear | none | check membership status |
+| AOK Baden-Württemberg | ~1,100 blocked by Kontopfändung (luis, approx.); 2,510.76 in 03/2025 (letter) | Kontopfändung | none — offer 400 down + max 12 rates, nothing agreed (luis) | [[../admin/cases/aok-kontopfaendung]] |
+| Liquandum (Zalando) / PAIR Finance | 155.65 (letter) | Inkasso | none | no case yet; Stundung letter pending (FALZ 17.03.2027) |
+| Riverty (Amazon) | 63.31 (letter) | Inkasso | none | no case yet; Stundung letter pending (FALZ 17.03.2027) |
+| Lowell | unknown (letter not scanned yet) | Inkasso | none | no case yet; Stundung letter pending (FALZ 17.03.2027) |
 | Inkasso / Ämter / Anwälte (unknown) | unknown | letter pile | none | → cases after intake |
 | Deutsche Bahn Zahlungserinnerung (Jul 13) | ? | Gmail | — | probably = DB row above |
 

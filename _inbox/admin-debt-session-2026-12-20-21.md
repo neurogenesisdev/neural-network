@@ -4,6 +4,8 @@ related:
   - "[[projects/altlasten-2026]]"
   - "[[areas/admin/cases/beratungshilfe]]"
   - "[[areas/admin/cases/jobcenter-rueckforderung]]"
+status: processed
+processed: 2026-12-22
 ---
 # Admin/debt session – 20–21 Dec 2026
 
