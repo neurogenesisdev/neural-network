@@ -22,6 +22,9 @@ tags: [index, admin]
 | [[cases/vermieterin-rueckforderung\|Reifegerste Rückforderung]] | Lilja Reifegerste | claim | 8,900–9,790 + items (statements) | open | **delete Dauerauftrag if still active**; find Mietvertrag end date; Beratungshilfe | — |
 | [[cases/jobcenter-rueckforderung\|Jobcenter]] | Jobcenter / Inkasso-Service BA | owe | several k; ≤ ~2.8k overlap Aug–Dec 25 (assumed) | open | letter backlog intake | — |
 | [[cases/beratungshilfe\|Beratungshilfe + Schuldnerberatung]] | AG Frankfurt; Schuldnerberatung | none | — | open | gather documents; apply | — |
+| [[cases/aok-kontopfaendung\|AOK Kontopfändung]] | AOK Baden-Württemberg | owe | ~1,100 blocked (luis, approx.); 2,510.76 in 03/2025 (letter) | open | call AOK: has the Drittschuldnererklärung arrived? agree down payment + rate; pay nothing before a written agreement | 2026-12-28 |
+| [[cases/sparkasse-p-konto\|Sparkasse P-Konto]] | Sparkasse Heidelberg | none | ~1,100 blocked by the AOK Pfändung (luis, approx.) | converted | after the AOK agreement: have the down payment transferred from the blocked amount; ask about the PayPal rejections | — |
+| [[cases/finanzamt-steuerliche-erfassung\|Finanzamt steuerliche Erfassung]] | Finanzamt Frankfurt am Main | none | — | waiting | file the ELSTER Übertragungsprotokoll; wait for the Steuernummer | — |
 
 ## Other files
 
