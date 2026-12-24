@@ -26,7 +26,7 @@ swept are listed in [[sessions/20260828-desktop-kde-migration|the session log]].
 | collect/ | Collector script, redaction filter, map generator |
 | [[devenv/_index\|devenv/]] | Mirror of the devbox recipe — `Containerfile`, `build.sh`, wrapper, Codex config, devcontainer template |
 | [[spec/_index\|spec/]] | Build specification — schema settled, five chapters written; `spec/desktop` is named by five ADRs and does not exist |
-| [[runbooks/_index\|runbooks/]] | 2 procedures |
+| [[runbooks/_index\|runbooks/]] | 5 procedures |
 | [[sessions/_index\|sessions/]] | Working narrative — dead ends, discovery order, revised conclusions |
 
 ## Regenerating state
