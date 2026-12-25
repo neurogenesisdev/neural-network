@@ -66,7 +66,7 @@ ADR-0038 was assigned twice. The neurogenesis.dev i18n routing decision (2026-09
 | ADR-0039 | accepted | [[20261018-single-operator-rebuild]] |
 | ADR-0040 | accepted | [[adr-0040-vault-merge-and-agent-council]] |
 | ADR-0041 | accepted | [[20261029-claude-ai-vault-connector-read-write]] |
-| ADR-0042 | accepted | [[adr-tbd-full-sudo-for-agent-principals]] |
+| ADR-0042 | accepted | [[20261225-full-sudo-for-agent-principals]] |
 
 ## FDR series (historical, freelance)
 

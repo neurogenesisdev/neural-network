@@ -10,7 +10,7 @@ tags: [session, claude-code, sudo, council, agents, tooling]
 
 # 2026-12-23/25: agent permissions loosened, council 0.1.6, four agent CLIs
 
-Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a file under the managed deny list (`~/.claude/settings.json`, council install, `/etc/claude-code/`) himself, from scripts the session wrote. Decision: [[../decisions/adr-tbd-full-sudo-for-agent-principals|ADR-0042: full sudo for agent principals]], accepted by Luis the same day.
+Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a file under the managed deny list (`~/.claude/settings.json`, council install, `/etc/claude-code/`) himself, from scripts the session wrote. Decision: [[../decisions/20261225-full-sudo-for-agent-principals|ADR-0042: full sudo for agent principals]], accepted by Luis the same day.
 
 ## End state (`measured` 2026-12-25)
 

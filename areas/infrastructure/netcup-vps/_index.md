@@ -52,8 +52,8 @@ All four users linger. Subuid/subgid ranges: `luis` 100000, `dev` 165536, `n8n` 
 
 | File | Rule |
 |---|---|
-| `dev-all` | `dev ALL=(ALL) NOPASSWD: ALL` — added 2026-12-25 (file dated 2026-12-23), root 0440, `visudo -c` clean (`measured` 2026-12-25). Decision: [[adr-tbd-full-sudo-for-agent-principals\|ADR-0042]], accepted 2026-12-25 |
-| ~~`dev-n8nctl`~~ | Removed 2026-12-25 as redundant under `dev-all` ([[adr-tbd-full-sudo-for-agent-principals\|ADR-0042]]); backup `/root/claude-rollout-backup-2026-12-25-dev-n8nctl`. The wrapper `/usr/local/sbin/n8nctl` stays (root 755: `status`, `restart`, `stop`, `start`, `logs [n]` on n8n's user `n8n.service`); dev runs it as `sudo n8nctl …` (`measured` 2026-12-25) |
+| `dev-all` | `dev ALL=(ALL) NOPASSWD: ALL` — added 2026-12-25 (file dated 2026-12-23), root 0440, `visudo -c` clean (`measured` 2026-12-25). Decision: [[20261225-full-sudo-for-agent-principals\|ADR-0042]], accepted 2026-12-25 |
+| ~~`dev-n8nctl`~~ | Removed 2026-12-25 as redundant under `dev-all` ([[20261225-full-sudo-for-agent-principals\|ADR-0042]]); backup `/root/claude-rollout-backup-2026-12-25-dev-n8nctl`. The wrapper `/usr/local/sbin/n8nctl` stays (root 755: `status`, `restart`, `stop`, `start`, `logs [n]` on n8n's user `n8n.service`); dev runs it as `sudo n8nctl …` (`measured` 2026-12-25) |
 | `luis-nopasswd` | `luis ALL=(ALL:ALL) NOPASSWD: ALL` — added 2026-10-23 |
 | `README` | Package default, no rules |
 
@@ -62,7 +62,7 @@ Plus the stock `%sudo ALL=(ALL:ALL) ALL` in `/etc/sudoers`.
 > [!WARNING] `luis-nopasswd` contradicts ADR-0039 §2
 > ADR-0039 gives `luis` **password** sudo and rules out NOPASSWD, because `luis` runs the long-lived `ob sync` process. Since 2026-10-23 every process running as `luis` — `ob sync`, the `claude-rc-sys` sessions — can become root without a prompt. Either amend ADR-0039 or remove the file.
 >
-> Amended 2026-12-25: `dev-all` contradicts ADR-0039 §2 too (`dev`: no sudo; "Injected `dev` session can `sudo`? No"). Every dev session, including on-demand agents and Codex, can now become root without a prompt. Both deviations are covered by [[adr-tbd-full-sudo-for-agent-principals|ADR-0042: full sudo for agent principals]].
+> Amended 2026-12-25: `dev-all` contradicts ADR-0039 §2 too (`dev`: no sudo; "Injected `dev` session can `sudo`? No"). Every dev session, including on-demand agents and Codex, can now become root without a prompt. Both deviations are covered by [[20261225-full-sudo-for-agent-principals|ADR-0042: full sudo for agent principals]].
 >
 > Amended 2026-12-25: Luis accepted ADR-0042, and ADR-0039 carries an "Amended 2026-12-25" line. NOPASSWD for `luis` and `dev` is now policy, not drift.
 
@@ -116,7 +116,7 @@ Secrets are podman secrets `n8n-db-password` and `n8n-encryption-key` (both also
 
 What still stops agents from editing instruction files and protected trees is Claude Code, not the kernel: the deny rules in `/etc/claude-code/managed-settings.json` and the council's `scope.py` hook.
 
-Amended 2026-12-25 (`measured`): with full sudo for `luis` and `dev`, the root-owned exceptions below no longer stop a dev session at the kernel level either. Agent guardrails are now auto mode (every `claude-agent` instance and `defaultMode` in both users' settings), `ask` limited to `ssh` and `git push` (council 0.1.6), the 18 managed deny rules, the council `scope.py` scopes, and a managed `PreToolUse` Bash hook, `/usr/local/lib/claude-code/guard.sh` (root:root 0755). The hook applies to every user and blocks lock-out and wipe patterns: sshd/tailscaled stop, `tailscale down`, `nft flush ruleset`, sudoers writes, recursive `rm` of top-level directories, `mkfs`, `dd of=/dev/…`, force push. Source: `netcup-vps/claude-managed/` in infra-tools (commit `339204b`), with `test-guard.sh` and install steps. Because the hook matches the whole command text, a heredoc that contains a blocked pattern is refused too. Session: [[20261225-agent-permissions-and-cli-tools]]. See [[adr-tbd-full-sudo-for-agent-principals|ADR-0042]].
+Amended 2026-12-25 (`measured`): with full sudo for `luis` and `dev`, the root-owned exceptions below no longer stop a dev session at the kernel level either. Agent guardrails are now auto mode (every `claude-agent` instance and `defaultMode` in both users' settings), `ask` limited to `ssh` and `git push` (council 0.1.6), the 18 managed deny rules, the council `scope.py` scopes, and a managed `PreToolUse` Bash hook, `/usr/local/lib/claude-code/guard.sh` (root:root 0755). The hook applies to every user and blocks lock-out and wipe patterns: sshd/tailscaled stop, `tailscale down`, `nft flush ruleset`, sudoers writes, recursive `rm` of top-level directories, `mkfs`, `dd of=/dev/…`, force push. Source: `netcup-vps/claude-managed/` in infra-tools (commit `339204b`), with `test-guard.sh` and install steps. Because the hook matches the whole command text, a heredoc that contains a blocked pattern is refused too. Session: [[20261225-agent-permissions-and-cli-tools]]. See [[20261225-full-sudo-for-agent-principals|ADR-0042]].
 
 **Exception since 2026-10-28:** `/srv/vault/.claude` is `root:vault`, folders 2750 and files 0640 (the tier script's `ROOT_TREES`), so a `luis` session's project settings change only with sudo. The vault's top folder is `root:vault` 3770 (sticky), so nobody can rename `.claude` away, and group members can only rename or delete their own top-level entries (all of which belong to `luis`).
 
@@ -167,7 +167,7 @@ Playwright's Chromium is under `~dev/.cache/ms-playwright`; the system Chromium 
 Things the runbook or ADR-0039 say that the host does not match, as of 2026-10-25:
 
 - **sudo for `luis`** is passwordless (see the warning above).
-- **sudo for `dev`** is full and passwordless since 2026-12-25; ADR-0039 said no sudo; resolved 2026-12-25 by [[adr-tbd-full-sudo-for-agent-principals|ADR-0042]], which amends it. No longer drift.
+- **sudo for `dev`** is full and passwordless since 2026-12-25; ADR-0039 said no sudo; resolved 2026-12-25 by [[20261225-full-sudo-for-agent-principals|ADR-0042]], which amends it. No longer drift.
 - **No memory slices.** Runbook step 3.4 set `MemoryHigh`/`MemoryMax` for `dev` (6G/8G) and `n8n` (1.5G/2G); no `user-*.slice.d` drop-ins exist and both slices show `infinity`. The runbook also assumes 16 GB RAM; the host has 7.7 GiB.
 - **No `claude-update.timer`** (runbook 5.3).
 - **systemd-resolved is in use**; stage 2 planned a static `resolv.conf`.
