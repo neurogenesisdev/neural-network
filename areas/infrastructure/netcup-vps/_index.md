@@ -36,7 +36,7 @@ netcup RS 1000 G12, Nuremberg. The phone-first operator host: Claude Code runs h
 | User | uid | Groups | Login | What it is for |
 |---|---|---|---|---|
 | `luis` | 1000 | `sudo`, `vault` | SSH (password set) | Admin. Owns `/srv/vault`, runs Obsidian Sync and the `sys` Remote Control host, owns `/opt/infra-tools`. Node 22 via mise |
-| `dev` | 1001 | `vault` | SSH (password locked) | The coder. Two permanent Remote Control agents (`vault`, `dev`) plus on-demand ones (since 2026-10-28), Codex, repos under `~dev/code`. No general sudo. Node 22 via mise; mise shims on `PATH` for non-interactive shells from `~/.zshenv` (added 2026-10-23) |
+| `dev` | 1001 | `vault` | SSH (password locked) | The coder. Two permanent Remote Control agents (`vault`, `dev`) plus on-demand ones (since 2026-10-28), Codex, repos under `~dev/code`. **Full passwordless sudo since 2026-12-25** (`dev-all`, below; `measured`), before that no general sudo. Node 22 via mise; mise shims on `PATH` for non-interactive shells from `~/.zshenv` (added 2026-10-23) |
 | `n8n` | 1002 | — (not in `vault`) | nologin | n8n and its Postgres as rootless podman Quadlets |
 | `mcpread` | 1003 | `vault` | nologin | The claude.ai vault connector (since 2026-10-28): read/write `/srv/vault`, read-only `/srv/vaults/code`, both behind an access policy. No sudo, no Claude Code login, own slice (1G), egress fenced by `skuid` — [[mcp-endpoint]] |
 | `cronomcp` | 985 | — (not in `vault`) | nologin | The claude.ai Cronometer connector (since 2026-12-13): `cronometer-mcp.service` on `127.0.0.1:8430` and `cronometer-auth.service` on `127.0.0.1:8432`. No sudo, no slice, no egress or loopback fence yet — [[cronometer-mcp]] |
@@ -52,7 +52,8 @@ All four users linger. Subuid/subgid ranges: `luis` 100000, `dev` 165536, `n8n` 
 
 | File | Rule |
 |---|---|
-| `dev-n8nctl` | `dev ALL=(root) NOPASSWD: /usr/local/sbin/n8nctl` — a root-owned wrapper accepting `status`, `restart`, `stop`, `start`, `logs [n]`, which runs `systemctl --user -M n8n@` / `journalctl --user -M n8n@` on `n8n.service` |
+| `dev-all` | `dev ALL=(ALL) NOPASSWD: ALL` — added 2026-12-25 (file dated 2026-12-23), root 0440, `visudo -c` clean (`measured` 2026-12-25). Decision draft: [[adr-tbd-full-sudo-for-agent-principals\|ADR-TBD]] |
+| `dev-n8nctl` | `dev ALL=(root) NOPASSWD: /usr/local/sbin/n8nctl` — a root-owned wrapper accepting `status`, `restart`, `stop`, `start`, `logs [n]`, which runs `systemctl --user -M n8n@` / `journalctl --user -M n8n@` on `n8n.service`. Redundant since `dev-all`; kept |
 | `luis-nopasswd` | `luis ALL=(ALL:ALL) NOPASSWD: ALL` — added 2026-10-23 |
 | `README` | Package default, no rules |
 
@@ -60,6 +61,8 @@ Plus the stock `%sudo ALL=(ALL:ALL) ALL` in `/etc/sudoers`.
 
 > [!WARNING] `luis-nopasswd` contradicts ADR-0039 §2
 > ADR-0039 gives `luis` **password** sudo and rules out NOPASSWD, because `luis` runs the long-lived `ob sync` process. Since 2026-10-23 every process running as `luis` — `ob sync`, the `claude-rc-sys` sessions — can become root without a prompt. Either amend ADR-0039 or remove the file.
+>
+> Amended 2026-12-25: `dev-all` contradicts ADR-0039 §2 too (`dev`: no sudo; "Injected `dev` session can `sudo`? No"). Every dev session, including on-demand agents and Codex, can now become root without a prompt. Both deviations are covered by the draft [[adr-tbd-full-sudo-for-agent-principals|ADR-TBD: full sudo for agent principals]], which is waiting for a number and acceptance.
 
 ## systemd units
 
@@ -84,9 +87,10 @@ Both n8n jobs run `/usr/local/lib/n8n/*.sh` through the healthchecks wrapper `/u
 |---|---|---|
 | `luis` | `obsidian-sync@vault.service` | `mise exec -- ob sync --continuous --path /srv/vault`, `Restart=always` |
 | `luis` | `sync-watchdog.timer` (hourly) | `~/.local/bin/sync-watchdog`: unit active, and a heartbeat written to `_generated/sync-heartbeat.md` must show `Upload complete` within 60 s; otherwise restart Sync |
-| `luis` | `claude-agent@sys.service` | `/srv/vault`, permission mode `default` — the admin lane. Installed 2026-10-28; `claude-rc-sys.service` (server mode, capacity 2) stays running until Luis switches over from SSH |
-| `dev` | `claude-agent@vault.service` | `/srv/vault`, `acceptEdits` |
-| `dev` | `claude-agent@dev.service` | `~dev/code`, `acceptEdits` |
+| `luis` | `claude-agent@sys.service` | `/srv/vault`, permission mode `auto` since 2026-12-25 (was `default`) — the admin lane. Installed 2026-10-28; `claude-rc-sys.service` (server mode, capacity 2) stays running until Luis switches over from SSH |
+| `dev` | `claude-agent@vault.service` | `/srv/vault`, `auto` since 2026-12-25 (was `acceptEdits`) |
+| `dev` | `claude-agent@dev.service` | `~dev/code`, `auto` since 2026-12-25 (was `acceptEdits`) |
+| `dev` | `claude-agent@dev-hub.service` | `~dev/code` (the hub, `~dev/code/hub`), `auto` since 2026-12-25 (was `acceptEdits`), `EXTRA_ARGS=--chrome`. Memory drop-in 1536M/2G since 2026-12-17 (`claude-agent@.service.d/memory.conf`) |
 | `dev` | `claude-agent@<base>-<topic>.service` | On demand: `cc-new <base> <topic> [dir]`, removed with `cc-rm` (e.g. `cc-new dev site ~/code/neurogenesis-dev`, `cc-new vault case /srv/vault/areas/admin`) |
 | `n8n` | `n8n-db`, `n8n`, `n8n-network` | Generated from the Quadlets below |
 
@@ -110,6 +114,8 @@ Secrets are podman secrets `n8n-db-password` and `n8n-encryption-key` (both also
 
 What still stops agents from editing instruction files and protected trees is Claude Code, not the kernel: the deny rules in `/etc/claude-code/managed-settings.json` and the council's `scope.py` hook.
 
+Amended 2026-12-25 (`measured`): with full sudo for `luis` and `dev`, the root-owned exceptions below no longer stop a dev session at the kernel level either. Agent guardrails are now auto mode (every `claude-agent` instance and `defaultMode` in both users' settings), `ask` limited to `ssh` and `git push` (council 0.1.6), the 18 managed deny rules, the council `scope.py` scopes, and a managed `PreToolUse` Bash hook, `/usr/local/lib/claude-code/guard.sh` (root:root 0755). The hook applies to every user and blocks lock-out and wipe patterns: sshd/tailscaled stop, `tailscale down`, `nft flush ruleset`, sudoers writes, recursive `rm` of top-level directories, `mkfs`, `dd of=/dev/…`, force push. Source: `netcup-vps/claude-managed/` in infra-tools (commit `339204b`), with `test-guard.sh` and install steps. Because the hook matches the whole command text, a heredoc that contains a blocked pattern is refused too. Session: [[20261225-agent-permissions-and-cli-tools]]. See [[adr-tbd-full-sudo-for-agent-principals|ADR-TBD]].
+
 **Exception since 2026-10-28:** `/srv/vault/.claude` is `root:vault`, folders 2750 and files 0640 (the tier script's `ROOT_TREES`), so a `luis` session's project settings change only with sudo. The vault's top folder is `root:vault` 3770 (sticky), so nobody can rename `.claude` away, and group members can only rename or delete their own top-level entries (all of which belong to `luis`).
 
 `n8n` gets traverse-only ACLs on the root and `_inbox/`, and `rwX` (plus default) on `_inbox/n8n/` only. `vault-drift.service` runs `apply-tiers.sh --check` nightly: every folder `2770`, every file `0660`, every owning-group ACL entry `rw`, and no `CLAUDE.md`/`AGENTS.md` outside its list. Then it runs the infra-tools council installer's `--check` as `luis` and `dev`, and confirms `managed-settings.json` exists. Clean on 2026-10-25 after the change.
@@ -129,10 +135,11 @@ Pre-merge copies kept until ≥ 2026-11-22 ([[vault-merge-2026-10]]): `/srv/vaul
 
 ## /opt/infra-tools
 
-A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`, on `main` and level with `origin/main`. It is the home of everything executable ([[adr-0040-vault-merge-and-agent-council|ADR-0040]] §4):
+A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`, on `main`. As of 2026-12-25 (`measured`) it is **four commits ahead of `origin/main`** and not pushed: `95580be` (apply-tiers single tier), `5e57d08` (council 0.1.5 and the apply-tiers root trees, deployed on 2026-12-18 but never committed), `2ef2427` (council 0.1.6) and `339204b` (`netcup-vps/claude-managed/`: managed settings and guard hook). It is the home of everything executable ([[adr-0040-vault-merge-and-agent-council|ADR-0040]] §4):
 
-- `claude/` — the agent council (agents, skills, hooks, `install.sh`, evals, tests), version 0.1.4. Installed and checked clean for `luis` and `dev`.
+- `claude/` — the agent council (agents, skills, hooks, `install.sh`, evals, tests), version 0.1.6 since 2026-12-25. 0.1.6 reduces the fragment's `ask` to `ssh` and `git push`, so the installer no longer adds the old rules back and `--check` passes. Installed and checked clean for `luis` and `dev` (`vault-drift.service` run by hand at 12:09, `Result=success`).
 - `vault/apply-tiers.sh` — the tier script above.
+- `netcup-vps/claude-managed/` — since 2026-12-25: `managed-settings.json`, `guard.sh`, `test-guard.sh` and install steps for the host-wide Claude Code policy (see [[#Vault]]).
 - `netcup-vps/build/` — `ubuntu-2604/` stage scripts and `n8n/` Quadlet sources. `netcup-vps/archive/` keeps the retired builds. `netcup-vps/collect/` holds only `gen-redact-map.sh`; there is still no collector.
 - `arch-thinkpad/`, `finance/` — the laptop's collector and devenv, and the bank-statement parsers.
 - `.githooks/` — the pre-commit redaction gate.
@@ -147,13 +154,18 @@ A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`
 | `/var/lib/vault-git` (as `luis`) | `neurogenesisdev/neural-network` (the vault) | `vault-deploy`, write, via SSH host alias `github-vault` (since 2026-10-28) |
 | `~luis/src/obsidian-remote-mcp` | `neurogenesisdev/obsidian-remote-mcp` (private): the connector fork, branch `local/netcup` and tag `v1.5.0` | `obsidian-mcp-deploy`, write, via SSH host alias `github-obsidian-mcp` (since 2026-10-30) |
 
-`~dev/code` holds only that one repository. Whether each key has write access on GitHub was not checked from here. Codex 0.163.0 runs as `dev` with the AppArmor profile `/etc/apparmor.d/codex-bwrap`; Playwright's Chromium is under `~dev/.cache/ms-playwright`; the system Chromium is in the Host table (Packages).
+`~dev/code` holds only that one repository. Whether each key has write access on GitHub was not checked from here. Codex runs as `dev` with the AppArmor profile `/etc/apparmor.d/codex-bwrap`. Whether that profile still fits the newer build was not rechecked (`inherited-unverified`).
+
+**Agent CLIs** (`measured` 2026-12-25), the same set for `luis` and `dev`: Claude Code 2.1.357 / 2.1.358, Perplexity CLI 2026.12.23 (`~/.local/bin/perplexity`, signed installer), Antigravity CLI `agy` 1.6.4 (`~/.local/bin/agy`, for Gemini Neon) and Codex 0.180.0 (npm under mise Node 22; dev's copy was 0.163.0). Perplexity and `agy` update themselves. The `agy` installer added a PATH block to `~luis/.zshrc` and `~luis/.profile`. Sign-in is still pending. `perplexity connect` hasn't been run, and it would give Perplexity's cloud agent root through sudo.
+
+Playwright's Chromium is under `~dev/.cache/ms-playwright`; the system Chromium is in the Host table (Packages).
 
 ## Drift from the rebuild record
 
 Things the runbook or ADR-0039 say that the host does not match, as of 2026-10-25:
 
 - **sudo for `luis`** is passwordless (see the warning above).
+- **sudo for `dev`** is full and passwordless since 2026-12-25; ADR-0039 says no sudo (see the warning above and [[adr-tbd-full-sudo-for-agent-principals|ADR-TBD]]).
 - **No memory slices.** Runbook step 3.4 set `MemoryHigh`/`MemoryMax` for `dev` (6G/8G) and `n8n` (1.5G/2G); no `user-*.slice.d` drop-ins exist and both slices show `infinity`. The runbook also assumes 16 GB RAM; the host has 7.7 GiB.
 - **No `claude-update.timer`** (runbook 5.3).
 - **systemd-resolved is in use**; stage 2 planned a static `resolv.conf`.

@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-15T00:00:00Z
-updated: 2026-12-15T00:00:00Z
+updated: 2026-12-25T00:00:00Z
 area: "[[areas/self/habits-list|self]]"
 due:
 tags: [project, coding, mcp, claude-ai]
@@ -11,12 +11,13 @@ tags: [project, coding, mcp, claude-ai]
 # Personal hub
 
 > [!NOTE] Summary
-> A private, phone-first hub: an agent chat by dictation or text, with my habits, tasks and
-> calendar on one screen and a morning briefing. Installed on netcup-vps 2026-12-17/18 and in
-> use from the phone's browser: chat, habits, tasks, agenda, Google Calendar, Gmail, Proton
-> Mail, the vault, web search, my work shifts, the morning briefing and the evening check-in
-> with browser notifications. Not built yet: the mic button and the Android app with its widgets. This card owns purpose and links;
-> operations are in [[hub-service]]; the spec is `spec.md` in the repo (behind the build).
+> A private, phone-first hub: an agent chat by voice or text, with my habits, tasks, calendar,
+> weather, news and local events on one "Today" screen, a morning briefing and an evening
+> check-in. Installed on netcup-vps since 2026-12-17/18. In daily use in the Android app with
+> three Niagara widgets, in the phone's browser, and for dictation on the ThinkPad.
+> This note holds the purpose, the decisions with their reasons, and the log. **What is built
+> and in what state is in `spec.md` → "State" in the repo; this note does not copy it.**
+> How it runs is in [[hub-service]].
 
 ## Goal
 
@@ -24,154 +25,257 @@ One place on the phone where I talk to an agent that reads and writes the vault,
 WHOOP and my calendar, and where I tick habits and tasks. The core only: chat, habits, tasks,
 calendar, briefing. Other features are added when I miss them in use.
 
-## Decisions (luis, 2026-12-14 and 2026-12-15)
+## Decisions
+
+### 2026-12-14 and 2026-12-15 (first plan)
 
 - Brain: Claude, through an agent of the hub's own on an API key; all tools stay behind MCP
   so the model can be replaced.
 - Data: a database on netcup-vps is the home of habit definitions, check-ins, tasks and the
   agent's action log. The vault keeps prose and receives generated summaries. The registry in
   [[habits-list]] moves into the database.
-- Address: `hub.neurogenesis.dev`, resolving to the VPS's Tailscale address, so only my
-  devices reach it. The connector endpoint is the only public part.
-- Android: a thin app around the web screens with a widget for Niagara. The mic button
-  records in one tap; the text field stays usable with Wispr Flow.
+- Android: a thin app around the web screens with a widget for Niagara. The text field stays
+  usable with Wispr Flow.
 - Authority: Cronometer, WHOOP, habits, tasks and my own calendar events are done and
-  reported. Deleting, and events with other people, need my tap. Mail is out of scope.
+  reported. Deleting, and events with other people, need my tap.
 - The habit and task blocks on [[home]] retire once the hub is in daily use.
-- Budget: Claude Max 5x; its API credit (99.99 USD claimed 2026-12-15 on the existing Console
-  organisation; whether it renews monthly is not yet seen) plus 50–100 USD of my own to start.
+- Budget: Claude Max 5x; its API credit (99.99 USD claimed 2026-12-15) plus 50–100 USD of my
+  own to start.
 
-### Amended 2026-12-17 and 2026-12-18 (luis, in the build sessions)
+### 2026-12-17 and 2026-12-18 (build sessions)
 
 - Way of working: proof of concept first, then iterate on what I see. Features first; the
   visual polish comes afterwards in one pass.
-- Brain: the chat is a plain tool loop on the Claude API (`claude-opus-5-5`), not the Agent
-  SDK. It has no shell and cannot run code; I do not need that. 100 USD a month stop.
-- Address: `https://<machine>.<tailnet>.ts.net:8444` through `tailscale serve`, not
+- Brain: a plain tool loop on the Claude API (`claude-opus-5-5`), not the Agent SDK. No shell,
+  no running code. 100 USD a month stop.
+- Address: `https://netcup-vps.<tailnet>.ts.net:8444` through `tailscale serve`, not
   `hub.neurogenesis.dev`. No DNS record, no certificate handling, tailnet only.
-- Habits: a fixed Monday-to-Sunday week. Marks are done, skipped or failed (tap order done →
-  skipped → failed → clear). Past days can be filled in. Order by dragging. A retired habit
-  keeps its history. The agent works out the day from what I dictate.
-- Tasks: Todoist's essentials (today, upcoming, overdue, tags, priority flag, deadline
-  besides due date). Do not reinvent the wheel.
-- Widgets: two separate ones (today's habits; chat with mic). No week grid in a widget.
-- Mail is in scope after all: Gmail and Proton Mail, both read plus drafts. The agent never
-  sends. For Proton I accept that Bridge decrypts the mailbox on the server.
-- Files: I can upload files of any kind to the chat; mail attachments can be opened.
-- Vault: read, create and edit. No delete, move or rename for now; reorganising the vault
-  stays with Claude Code sessions. Limits are kept few and each one explained.
-- Undo: every agent write can be taken back as a whole. Good for now; fine-tuning a change I
-  ask for in words.
-- Web search: wanted and built. Memory system: not for now, the vault serves as memory.
-  Creating documents: maybe later, no use case yet.
-- Work shifts: read from my employer's portal (Perso Planer), read-only. Shift text is not
-  treated like mail (it stays in the chat and does not block edits); I can ask for the
-  stricter handling.
-- `dev` stays without sudo. I run every root script myself; nothing from the repository runs
-  as root.
+- Habits: fixed Monday-to-Sunday week; done → skipped → failed → clear; backfilling; drag
+  order; a retired habit keeps its history; the agent works out the day from what I dictate.
+- Tasks: Todoist's essentials (today, upcoming, overdue, tags, priority, deadline besides due
+  date). Do not reinvent the wheel.
+- Widgets: separate ones, no week grid in a widget.
+- Mail is in scope after all: Gmail and Proton Mail, read plus drafts. The agent never sends.
+  For Proton I accept that Bridge decrypts the mailbox on the server.
+- Files: uploads of any kind to the chat; mail attachments can be opened.
+- Vault: read, create, edit. No delete, move or rename; reorganising stays with Claude Code
+  sessions. Limits are few and each one explained.
+- Undo: every agent write can be taken back as a whole.
+- Web search: built. Memory system: not for now, the vault serves as memory. Creating
+  documents: maybe later.
+- Work shifts: read from Perso Planer, read-only. Shift text is not treated like mail.
 - Credentials are typed into prompts on the server, never pasted into a chat.
+- Notifications through Web Push in the browser/app; ntfy only as fallback and for server
+  notices.
+
+### 2026-12-19 to 2026-12-24 (after first use)
+
+- Home screen first: "Today" shows chat field, weather, agenda, open habits and tasks; the
+  full screens are reached from a panel's heading or the bottom bar.
+- Weather from Open-Meteo (no key). One place, rounded to about a kilometre; only those
+  coordinates leave the hub.
+- News: a fixed list of 28 public RSS feeds, read daily at 08:30. A small model (Claude
+  Haiku 5.5) with no tools picks about ten items; headlines are strangers' text and can trigger
+  nothing. Every article is kept 120 days on a News screen with filters and read marks.
+- Local events: search and page reading behind one interface. Bright Data instead of Serper
+  (2026-12-22, my choice): Serper's prepaid credits had expired unused; Bright Data is pay as
+  you go, failed requests free. Looked up daily at 08:40 since 2026-12-25 (before: only when
+  the list was three days old, which left it nearly empty in between).
+- Transcription: ElevenLabs, with my word list and corrections proposed for it. This settles
+  Q2; the planned blind A/B test was replaced by 26 real recordings.
+- Dictation on the laptop goes through the hub too (`laptop/hub-dictate`, and the endpoints
+  `/api/speech` and `/v1/audio/transcriptions` for programs such as whisrs and phone voice
+  keyboards).
+- **Containment changed (2026-12-23, widened 2026-12-24):** `dev` has passwordless sudo
+  (`(ALL) NOPASSWD: ALL`, measured 2026-12-25), and the agent working there runs
+  `deploy/setup.sh` itself. The earlier rule "`dev` stays without sudo; I run every root
+  script myself" no longer holds. Plainly: **the coding agent's account is root-equivalent on
+  this server**, so it can read every key in `/etc/credstore`, the hub's database and the
+  Proton mailbox. Reason: working without it created too much friction. The guardrails are
+  Claude Code's auto mode with the remaining ask, allow and deny rules; I judge them enough.
+  **It stays** (decided 2026-12-25).
+- Notes and spec: the notes link to `spec.md` for the current state rather than copy it; the
+  copy is what drifted in the first week. One writer per note at a time: the hub's coding
+  agent writes this note and [[hub-service]] only on my word (given 2026-12-25 for this
+  revision, drafted in a Perplexity session and checked by the coding agent).
 
 ## Success Criteria
 
 - [ ] A meal logged by voice from the widget lands in Cronometer and can be undone.
-- [ ] A habit ticked on the widget shows in that day's daily note.
-- [ ] The briefing arrives on three consecutive mornings.
-- [ ] The hub replaces the daily-note checkboxes for 14 consecutive days.
+      (The widget mic waits; voice in the app's chat works since 2026-12-24.)
+- [ ] A habit ticked on the widget shows in that day's daily note. (Needs the vault summaries,
+      Q3.)
+- [x] The briefing arrives on three consecutive mornings. Sent every morning 2026-12-19 to 25,
+      the check-in every evening 2026-12-18 to 24 (`scheduled_runs`); arrival on the phone
+      confirmed by me 2026-12-25.
+- [ ] The hub replaces the daily-note checkboxes for 14 consecutive days: 2027-01-01 to
+      2027-01-14, with a habit marked in the hub every day. Until then I log daily to get the
+      habit going. (I logged little in December, so the past weeks do not count.)
 
 ## Tasks
 
-### Next Actions
+### Observe and confirm
 
-- [x] Start the permanent thread `dev-hub`. Done 2026-12-15.
-- [ ] Try in the chat: shifts for a month other than the current one (the one path of the shift reader not yet tried against the portal).
-- [ ] Morning briefing (ntfy), then the mic button, then the Android app with two widgets and share-to-hub.
-- [ ] Design pass in one go: double "Today" headings, the gap between "All day" and the title, faint secondary text, the label "Not saved. Task changed"; a weekly agenda modelled on the leading calendar apps.
-- [ ] Go through the apps on my PC and phone for further things to connect.
-- [x] Records, done 2026-12-18: first commit in the repo, `spec.md` rewritten to match the build with the catalogue of possibilities as its "Later" section, [[mcp-endpoint]] amended for the firewall rule, proposal [[local-access-exceptions]] filed.
-- [x] Private GitHub repository `neurogenesisdev/neurogenesis-hub` with its own deploy key (ADR-0034); first push 2026-12-18. The deploy scripts moved into the repo as `deploy/`.
-- [ ] Decide on [[local-access-exceptions]].
-- [ ] Records still open: a decision record (ADR-TBD) for the stack and the changes from the first plan; [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton Bridge.
-- [x] Morning briefing and evening check-in, built and tried on request 2026-12-18.
-- [ ] Watch the first scheduled runs (22:30, then the morning) and tune length and tone.
-- [ ] Decide the morning time (09:00 is a placeholder).
-- [ ] Next build: the Android app with two widgets and share-to-hub, in a fresh session.
-- [ ] Later, when missed: delete button for uploaded files, summaries in `_generated/hub/`, confirmation cards, streaks, the hub's own connector for the Claude app.
-- [x] Link a Console organisation to the Max plan and confirm the API credit. Done 2026-12-15: 99.99 USD promotional credit claimed; workspace `neurogenesis-hub` created.
-- [x] Create an API key in the `neurogenesis-hub` workspace; store it in the password manager (it goes into `/etc/credstore` at deployment). Done 2026-12-15: key `neurogenesis-hub`, recreated the same day with expiry 2027-06-15; KeePass entry updated.
-- [ ] Rotate the `neurogenesis-hub` API key before it expires on 2027-06-15, or at once if the server or the password manager is ever suspected of exposure. Rotation = new key in the same workspace, replace the credstore entry, restart the hub, delete the old key.
-- [x] Spend limits set 2026-12-15: 100 USD a month on the organisation and on the `neurogenesis-hub` workspace.
-- [ ] Record 20 utterances (German, English, mixed) for the transcription A/B test.
+- [ ] Tune length and tone of the briefing and check-in (both arrive, confirmed 2026-12-25).
+- [ ] Decide the morning time (09:00 is still a placeholder).
+- [ ] Try shifts for a month other than the current one (the one path of the reader not yet
+      tried against the portal).
+- [ ] Try a phone voice keyboard against `/v1/audio/transcriptions` (checked only with curl).
+      First candidate: Voice Keyboard (rustemar, F-Droid); then Polished Recognition.
+- [ ] Install app 0.11 and try: a tap on the habits or tasks widget's title opens that screen.
+- [ ] Watch the first events look-up by the clock (2026-12-26, 08:40).
 - [ ] Leave Tailscale always-on on the Pixel for a few days and watch the battery.
+- [ ] Try end to end: an edit refused after reading a note under `_inbox/n8n/`.
 
-### Waiting For
+### Decide
 
-- [ ]
+- [ ] [[local-access-exceptions]].
+- [ ] Q3 (vault summaries in `_generated/hub/`, the hub's own connector for the Claude app):
+      left open on purpose until the voice keyboard and the design pass are done.
+
+### Build
+
+- [ ] Rework the habit list today (2026-12-25): add, remove, restructure into my ideal list in
+      the hub's database; retire old habits rather than delete them, so their history stays.
+
+- [ ] Microphone in the chat widget.
+- [ ] Design pass in one go: double "Today" headings, the gap between "All day" and the title,
+      faint secondary text, the label "Not saved. Task changed"; a weekly agenda modelled on
+      the leading calendar apps.
+- [ ] Go through the apps on my PC and phone for further things to connect.
+- [ ] Later, when missed: delete button for uploaded files, confirmation cards, streaks, news
+      in the briefing, editable feed list.
+
+### Records and housekeeping
+
+- [ ] Commit the work since 2026-12-19: 45 files open in the repo on top of `8868abf`
+      (2026-12-25). The live releases contain this uncommitted work.
+- [ ] Decision record (ADR-TBD) for the stack and the changes from the first plan, the sudo
+      change included.
+- [ ] [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton
+      Bridge.
+- [ ] Fix `vault-drift.service` (failing since the vault merge): the check for `dev` reports
+      "settings.json invalid or missing the sysadmin ask rules", i.e. `~dev/.claude/settings.json`.
+      The check for `luis` passes. Cause: the check requires every `ask` rule of
+      `/opt/infra-tools/claude/settings.fragment.json`; dev's file has only `ssh` and
+      `git push`. Either add the 13 missing rules (the `systemctl` verbs, `nft *`, `sudo *`),
+      which brings back prompts for every sudo, or exempt `dev` from that one check in
+      `install.sh --check`. Mine to fix; the coding agent is blocked from that file.
+- [ ] Amend [[mcp-endpoint]] for the split firewall rule (8420 vs 8422).
+
+### Maintenance and risks
+
+- [ ] Rotate the `neurogenesis-hub` API key before 2027-06-15 (or at once on suspected
+      exposure). New key in the same workspace → replace the credstore entry → restart the hub
+      → delete the old key.
+- [ ] Check before 2027-02-01 that the calendar and mail access meet Google's requirement for
+      AI agents (not yet checked).
+- [ ] Check whether the Google sign-in project "Neurogenesis Hub" in testing mode lets refresh
+      tokens expire, and if so publish it or note the re-login routine (not yet checked).
+
+### Done
+
+- [x] Permanent thread `dev-hub` (2026-12-15).
+- [x] Console organisation linked to Max; 99.99 USD credit; workspace `neurogenesis-hub`;
+      API key with expiry 2027-06-15 in KeePass; 100 USD monthly limits (2026-12-15).
+- [x] Records: first commit, `spec.md` rewritten, [[local-access-exceptions]] filed
+      (2026-12-18).
+- [x] Private repo `neurogenesisdev/neurogenesis-hub` with its own deploy key (ADR-0034);
+      `deploy/` in the repo (2026-12-18).
+- [x] Morning briefing and evening check-in (2026-12-18); running daily since.
+- [x] Android app with share-to-hub and its own notifications (2026-12-18/19).
+- [x] Widgets: habits, tasks (tick, add), chat field (2026-12-19); working, confirmed 2026-12-25.
+- [x] Home screen "Today", weather, news (2026-12-19); local events live (2026-12-23).
+- [x] Mic button with ElevenLabs; laptop dictation (2026-12-24). Replaces "record 20
+      utterances for the A/B test".
+
+## Costs
+
+December 2026 up to the 25th, from the hub's own records (its count, not the providers' bills):
+
+| Item | Basis | This month |
+|---|---|---|
+| Claude API: chat, briefing, check-in | 100 USD/month stop on org and workspace | 11.94 USD |
+| Claude API: news picks, event extraction, dictation's respelling step | same limit | news 0.02, events 0.05 USD |
+| Bright Data | 1.50 USD per 1,000 answered requests (not checked against their bill) | TBD |
+| ElevenLabs | 0.20 USD per hour of audio plus the word list, counted by the hub as 0.25; free plan so far | 0.07 USD by the hub's count (about 55 recordings) |
+| Open-Meteo, RSS | free | 0 |
 
 ## Resources
 
-- Repo: `/home/dev/code/hub` (`spec.md`); deploy bundle `/home/dev/code/hub/deploy/`
-- [[hub-service]] — how it is installed, what it reaches, keys, kill switch
-- [[cronometer-voice-logging]], [[whoop-voice-journal]] — the connectors the hub's agent uses
-- [[cloudflare-tunnel-mcp]] — how the hub's connector will be published
-- [[mcp-endpoint]] — the vault connector
-- [[20260913-contained-secretary-hermes|ADR-0036]] — why OpenClaw and Hermes stay out
+- Repo: `/home/dev/code/hub`; **current state: `spec.md` → "State"**; kill conditions:
+  `spec.md` → "Kill conditions"; deploy bundle `deploy/`
+- [[hub-service]]: how it is installed, what it reaches, keys, kill switch, incidents
+- [[cronometer-voice-logging]], [[whoop-voice-journal]]: the connectors the agent uses
+- [[cloudflare-tunnel-mcp]]: how a hub connector would be published (Q3)
+- [[mcp-endpoint]]: the vault connector
+- [[20260913-contained-secretary-hermes|ADR-0036]]: why OpenClaw and Hermes stay out
 
 ## Log
 
 ### 2026-12-14
 
 - Research across five threads (brain, precedents, app form and voice, data sources, safety).
-  Findings that shaped the decisions: builders report that a pushed briefing plus chat gets
-  used and dashboards shrink; Gemini's custom-connector features are reported unavailable in
-  the EEA; prompt injection is unsolved at model level, so untrusted content is kept away
-  from write tools; web push on GrapheneOS appears to need Google Play services, so
-  notifications go through ntfy. Many prices came from secondary sources and are checked
-  when the step that depends on them starts.
-- Checked: the three public connector endpoints answer 401 without credentials.
-- Wispr Flow's API is gated behind enterprise approval and there is no Linux client, so the
-  hub needs transcription of its own for one-tap recording and the laptop.
+  Builders report that a pushed briefing plus chat gets used and dashboards shrink; Gemini's
+  custom-connector features are reported unavailable in the EEA; prompt injection is unsolved
+  at model level, so untrusted content is kept away from write tools; web push on GrapheneOS
+  appeared to need Google Play services. Many prices came from secondary sources.
+- The three public connector endpoints answer 401 without credentials.
+- Wispr Flow's API is gated behind enterprise approval, no Linux client: the hub needs its own
+  transcription.
 
 ### 2026-12-15
 
-- Spec written. Google requires AI agents to use its own Workspace connectors rather than
-  the older interface from 2027-02-01, so the hub reaches the calendar that way from the start.
-- The Android app is built on the VPS and tested on the phone (no emulator there).
+- Spec written. Google requires AI agents to use its Workspace connectors from 2027-02-01.
+- The Android app is built on the VPS and tested on the phone (no emulator).
 
 ### 2026-12-16 and 2026-12-17
 
-- Built and tried feature by feature, each confirmed by me in use before the next: habits,
-  tasks (with tags, priority and deadline), the chat, Cronometer, WHOOP, Google Calendar and
-  the agenda above the tasks. Exact day of each: approx.
-- Permanent install as `hub.service`, so the keys are no longer typed at every start.
-- Gmail: search, read, drafts, tasks from mails. Google sign-in through my own project
-  "Neurogenesis Hub" in testing mode. An early run invented mail contents; since then the
-  hub says plainly when mail text was removed from the stored chat and re-reads the mail.
-- File uploads and mail attachments (pictures, PDF, Excel, Word, text).
+- Built and tried feature by feature: habits, tasks, chat, Cronometer, WHOOP, Google Calendar,
+  agenda. Permanent install as `hub.service`.
+- Gmail with my own Google project in testing mode. An early run invented mail contents; since
+  then the hub says plainly when mail text was removed and re-reads the mail.
+- File uploads and mail attachments.
 
 ### 2026-12-18
 
-- Proton Mail through Proton Mail Bridge on the server (signed in 00:08). No DNS change was
-  needed; Bridge only needs my Proton sign-in.
-- Vault access through the existing gateway, with a firewall rule for the `hub` account.
-  All my tests passed, the undo included.
-- Web search and page reading. All my tests passed.
-- Work shifts from Perso Planer: the agent told me today's shift, place and times. The
-  portal has no export; the hub signs in, reads one month and signs out. On my December
-  page the reader found 22 shifts whose hours add up to the portal's own 123.5.
-- Every feature went through an independent review before I installed it; findings were
-  fixed first. 129 automated tests.
-- Known and unrelated: `vault-drift.service` has been failing since the vault merge.
-- Morning briefing and evening check-in (22:30 daily, the same on work days and days off).
-  Tried both on request: they address me directly and the length is fine. The check-in
-  nudges me to journal, mark habits and log food; it stays silent when nothing is open.
-- Notifications now come through the browser (Web Push) instead of ntfy, which I want kept
-  for important server notices only. Works in Firefox on the Pixel once vibration was
-  switched on in Firefox's Android notification settings.
-- Mail: I switched off the ntfy step of the n8n Gmail classifier. n8n keeps labelling; the
-  hub's agent reads the labels and reminds me of payments and demands in the briefing.
-- Repo pushed to GitHub (`neurogenesisdev/neurogenesis-hub`, private, own deploy key); the
-  deploy scripts moved into the repo as `deploy/`.
-- Unrelated fixes the same day: the nightly vault drift alert (three files of my agent
-  setup had been edited in place; checksums re-recorded, then released as 0.1.5 for `luis`
-  and `dev`), and fewer permission prompts for `dev` sessions (`systemctl` asks only for
-  verbs that change something; the blanket `rm` rule is gone).
+- Proton Mail through Bridge; vault access through the gateway with a firewall rule for `hub`;
+  web search; shifts from Perso Planer (22 shifts, 123.5 h, matching the portal). 129 tests;
+  every feature reviewed independently before install.
+- Briefing and check-in built; Web Push instead of ntfy (works in Firefox on the Pixel once
+  vibration was on). n8n Gmail classifier keeps labelling, its ntfy step off.
+- Repo pushed to GitHub. Unrelated: vault drift alert fixed and released as 0.1.5; fewer
+  permission prompts for `dev`.
+
+### 2026-12-19
+
+- Android app with habits, tasks and chat widgets in Niagara; home screen "Today"; weather;
+  news picks and News screen; local events written.
+
+### 2026-12-22
+
+- Bright Data chosen for events in place of Serper; zone `hub_serp`.
+- Briefing, check-in and news each ran on schedule (also 2026-12-23 and 2026-12-24).
+
+### 2026-12-23
+
+- `dev` given sudo; the coding agent runs `setup.sh` itself from now on.
+- News and events live with the redeploys; the events search found 24 events ("good now").
+
+### 2026-12-24
+
+- Mic button with ElevenLabs (26 recordings checked; app 0.10, "seems good").
+- Laptop dictation: `hub-dictate` on the ThinkPad, whisrs through `/api/speech`, and an
+  OpenAI-style `/v1/audio/transcriptions` for phone keyboards (curl only). Cross-site check
+  moved into `src/crossSite.ts`.
+- sudo for `dev` widened. Three releases installed that afternoon (16:09, 16:12, 16:32).
+
+### 2026-12-25
+
+- Notes brought up to date against the repo and the server (this revision).
+- Events: "could not be looked up" in the app. Cause: the model's list was cut off at its
+  output limit. Limit raised, look-up made daily; 36 events found afterwards, reaching to
+  6 January.
+- App 0.11: the habits and tasks widgets open their own screen on a tap on the title.
+- Briefing, check-in and widgets confirmed working on the phone. Sudo for `dev` stays.
+- Habit list reworked; daily logging starts; the 14-day replacement count starts 2027-01-01.

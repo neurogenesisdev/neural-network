@@ -2,10 +2,10 @@
 type: project
 status: active
 created: 2026-12-13T21:30:00Z
-updated: 2026-12-13T21:30:00Z
+updated: 2026-12-25T11:28:00Z
 area: "[[areas/health/_status|health]]"
 due:
-tags: [project, coding, mcp, claude-ai, nutrition]
+tags: [ project, coding, mcp, claude-ai, nutrition ]
 ---
 
 # Cronometer voice logging
@@ -51,6 +51,21 @@ no searching in the Cronometer app.
 
 - [ ]
 
+## Logging conventions
+
+Rules for any agent that logs my food (learned the hard way, 2026-12-25):
+
+- **Recipes with a "Serving" measure** (e.g. "Keto 3.2 kg Ground Meat / 32 M Eggs / 7 x Meal
+  Prep", food_id 89394227, measure "Serving" 341475248): pass the **number of servings** in
+  the `grams` field, not grams. 1 container = `grams: 1` with the Serving measure_id. Passing
+  real grams (728) or batch units (14.29) logs that many servings.
+- The tool's per-entry kcal for such a recipe is wrong (shows ~105 kcal for 1 serving). Check
+  the day's `consumed_kcal` instead: 1 meal-prep serving = about 1,497 kcal, 107.5 g protein.
+- The meal-prep recipe includes the 50 g salt per batch (about 3,350 mg sodium per serving).
+- **C8 Keto MCT Oil** (75438488): the "tbsp" measure counts 100 units per tbsp; 1 unit = 1 kcal.
+  20 g oil = 143 units.
+- After every log, read the day back and check the total is plausible; undo and re-log if not.
+
 ## Resources
 
 - [[cronometer-mcp]] — server runbook, kill switch, open items
@@ -59,6 +74,12 @@ no searching in the Cronometer app.
 - Bundle: `/home/dev/code/cronometer-mcp-deploy/`
 
 ## Log
+
+### 2026-12-25
+
+- Recipe "Serving" measures take the number of servings in the `grams` field. A wrong guess
+  logged 76,000 kcal once; rule now under Logging conventions.
+
 
 ### 2026-12-13
 

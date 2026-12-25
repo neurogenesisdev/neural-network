@@ -28,7 +28,7 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 
 | Build | Card | Status |
 |---|---|---|
-| Personal hub | [[personal-hub]] | installed 2026-12-17/18 and in use: chat, habits, tasks, agenda, Calendar, Gmail, Proton, vault, web search, work shifts, morning briefing and evening check-in with browser notifications. Not built yet: mic button, Android app. Operations: [[hub-service]] |
+| Personal hub | [[personal-hub]] | installed 2026-12-17/18 and in use: chat, habits, tasks, agenda, Calendar, Gmail, Proton, vault, web search, work shifts, morning briefing and evening check-in with notifications, Android app with three widgets, home screen "Today" with weather, news and local events, dictation (mic button, laptop, an address for phone voice keyboards). Current state: `spec.md` in the repo. Open: 45 uncommitted files, voice keyboard on the phone, design pass. Operations: [[hub-service]] |
 
 ## Files in this directory (3)
 
