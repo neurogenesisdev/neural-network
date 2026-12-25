@@ -279,5 +279,9 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
 - App 0.11: the habits and tasks widgets open their own screen on a tap on the title; confirmed
   on the phone.
 - Briefing, check-in and widgets confirmed working on the phone. Sudo for `dev` stays.
+- Meal prep logged at 21,000 kcal by the agent: the Cronometer server counts this recipe's amount
+  in servings, not grams. The hub now tells the agent what each entry added to the day and takes
+  out an entry above 2,500 kcal. The agent gets [[hub-agent-guide]] with every message.
+- The morning briefing waits up to three hours for WHOOP to score the night (app 0.12).
 - Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
   replacement count starts 2027-01-01.

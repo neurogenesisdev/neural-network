@@ -53,7 +53,8 @@ no searching in the Cronometer app.
 
 ## Logging conventions
 
-Rules for any agent that logs my food (learned the hard way, 2026-12-25):
+Rules for any agent that logs my food (learned the hard way, 2026-12-25). The hub's own agent
+gets its copy with every message from [[hub-agent-guide]]; new rules go there first.
 
 - **Recipes with a "Serving" measure** (e.g. "Keto 3.2 kg Ground Meat / 32 M Eggs / 7 x Meal
   Prep", food_id 89394227, measure "Serving" 341475248): pass the **number of servings** in

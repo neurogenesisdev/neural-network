@@ -34,4 +34,5 @@ is an MCP server on netcup-vps with a hostname of its own on the shared tunnel:
 
 - [[cronometer-voice-logging]] — dictate meals to the Claude app and have them logged in Cronometer
 - [[personal-hub]] — phone-first hub: agent chat, habits, tasks, calendar, morning briefing
+- [[hub-agent-guide]] — what the hub's agent is told with every message: how to use its tools for me; the agent adds to it
 - [[whoop-voice-journal]] — dictate the daily WHOOP journal to the Claude app; agent read and write access to WHOOP
