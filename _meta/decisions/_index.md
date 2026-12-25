@@ -13,7 +13,7 @@ tags: [index, decision]
 
 | Next free | Reserved | Why |
 |---|---|---|
-| **ADR-0043** | — | — |
+| **ADR-0044** | — | — |
 
 How to allocate: take the next free number, add the record's row below, then raise *Next free* by one.
 
@@ -67,6 +67,7 @@ ADR-0038 was assigned twice. The neurogenesis.dev i18n routing decision (2026-09
 | ADR-0040 | accepted | [[adr-0040-vault-merge-and-agent-council]] |
 | ADR-0041 | accepted | [[20261029-claude-ai-vault-connector-read-write]] |
 | ADR-0042 | accepted | [[20261225-full-sudo-for-agent-principals]] |
+| ADR-0043 | accepted | [[20261213-cloudflare-tunnel-for-claude-connectors]] |
 
 ## FDR series (historical, freelance)
 

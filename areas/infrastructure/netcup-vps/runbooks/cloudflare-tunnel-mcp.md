@@ -7,7 +7,7 @@ stale: false
 last_verified: 2026-12-13
 commit: pending
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 tags: [runbook, mcp, claude-ai, cloudflare, ingress, systemd, neurogenesis.dev]
 ---
 
@@ -16,8 +16,8 @@ tags: [runbook, mcp, claude-ai, cloudflare, ingress, systemd, neurogenesis.dev]
 > [!NOTE] Summary
 > One Cloudflare Tunnel publishes every claude.ai custom connector on this host except the
 > vault connector, one subdomain each: `https://mcp-<name>.neurogenesis.dev` → a loopback port.
-> Built 2026-12-13 for [[cronometer-mcp]]; [[whoop-mcp]] joined 2026-12-14. Decision draft:
-> [[adr-tbd-cloudflare-tunnel-for-claude-connectors]]. The vault connector stays on Tailscale
+> Built 2026-12-13 for [[cronometer-mcp]]; [[whoop-mcp]] joined 2026-12-14. Decision:
+> [[20261213-cloudflare-tunnel-for-claude-connectors|ADR-0043]] (accepted 2026-12-25). The vault connector stays on Tailscale
 > Funnel ([[mcp-endpoint]]). No inbound port was opened; `cloudflared` dials out.
 > **Kill switch for all tunnel hostnames:** `sudo systemctl stop cloudflared-mcp`.
 
@@ -117,7 +117,7 @@ journalctl -u cloudflared-mcp -n 30      # needs sudo or the adm group
 
 ## Related
 
-- [[adr-tbd-cloudflare-tunnel-for-claude-connectors]] — the decision draft
+- [[20261213-cloudflare-tunnel-for-claude-connectors]] — ADR-0043, accepted 2026-12-25
 - [[mcp-endpoint]] — the vault connector on Funnel, and the hardening this lane lacks
 - [[cronometer-mcp]] — the first connector on the tunnel
 - [[whoop-mcp]] — the second (2026-12-14); its server does its own OAuth, so the hostname
