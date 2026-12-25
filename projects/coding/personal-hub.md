@@ -292,6 +292,8 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
   bank login set up by Luis with pushTAN. The hub stores movements and balances and gives the
   agent `bank_read`; it holds no login and cannot move money. Fetch job installed, not yet
   switched on.
+- Dictation keyboard in the app (0.14, 2026-12-25): "Hub dictation" is a voice keyboard other keyboards can hand over to;
+  it sends the recording to the hub and types the text. Not yet tried on the phone.
 - Parked for a security and maintenance pass after the features: alert on reads of the key
   folder, deny rules for `dev`, an allow-list of trusted vault folders.
 - Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
