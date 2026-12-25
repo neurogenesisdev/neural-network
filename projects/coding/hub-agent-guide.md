@@ -23,6 +23,9 @@ characters, so it stays short.
 - C8 Keto MCT Oil (75438488): the amount counts kcal, not grams. 1 g of oil is about 7.15 units;
   20 g oil = 143.
 - After logging a meal, tell me the kcal and protein you added and the day's total.
+- Food for Future Bio Mandeldrink (69492317): measure "ml" (90510267) is 0.4 g, so pass grams =
+  ml x 0.4; 400 ml = 160, about 58 kcal. Vly High Protein (73019168): "ml" is 1 g; 200 ml = 200.
+- Alnatura Tahin Sesammus (3011253): measure "g" (8529237), grams as eaten; 35 g = 230 kcal.
 
 ## WHOOP
 

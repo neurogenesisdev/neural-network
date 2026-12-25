@@ -286,6 +286,12 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
 - Device readings built: the phone app (0.13, "Sensors") can hand in Health Connect data and
   screen time, the laptop its time per program from ActivityWatch (`laptop/hub-screentime`).
   Not yet tried on either device.
+- Laptop screen time works (ActivityWatch with awatcher, `hub-screentime` every half hour);
+  `hub-mediawatch` counts time in which a video or music plays as active.
+- Bank movements, read only: AqBanking on the server under its own user `aqbank` without sudo,
+  bank login set up by Luis with pushTAN. The hub stores movements and balances and gives the
+  agent `bank_read`; it holds no login and cannot move money. Fetch job installed, not yet
+  switched on.
 - Parked for a security and maintenance pass after the features: alert on reads of the key
   folder, deny rules for `dev`, an allow-list of trusted vault folders.
 - Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
