@@ -2,8 +2,8 @@
 type: area
 status: active
 created: '2026-04-21T03:43:33Z'
-updated: '2026-04-21T12:37:24Z'
-tags: [personal, health, supplements, stack, snapshot, iterations]
+updated: '2026-12-25T13:05:00Z'
+tags: [ personal, health, supplements, stack, snapshot, iterations ]
 ---
 
 # Daily Supplement Stack — canonical
@@ -25,11 +25,50 @@ tags: [personal, health, supplements, stack, snapshot, iterations]
 # Daily Supplement Stack — iterations
 
 > [!NOTE] Snapshot across three eras
-> Three personal stacks preserved, most recent first. Ordering reflects chronological evolution: the current stack (Iteration 3) trimmed back from a more sprawling keto/fasting-era protocol (Iteration 2), which itself diverged from an earlier nootropic-heavy protocol (Iteration 1). Dates are approximate. When a new protocol is adopted, prepend as Iteration 4 and demote older iterations.
+> Four personal stacks preserved, most recent first. Iteration 4 (Dec 2026) is the current stack. Ordering reflects chronological evolution: Iteration 3 trimmed back from a more sprawling keto/fasting-era protocol (Iteration 2), which itself diverged from an earlier nootropic-heavy protocol (Iteration 1). Dates are approximate. When a new protocol is adopted, prepend as Iteration 4 and demote older iterations.
 >
 > *Future rebuild (AC-06-4 from the neural-network-vault-cleanup spec): restructure each supplement row into the canonical schema `{name, dose, form, time_slot, purpose, source_link, interaction_flags}`. Separate work from this preservation pass.*
 
-## Iteration 3 — Current (simplified)
+## Iteration 4 — Current (Dec 2026)
+
+Source: my own rundown, 2026-12-25. Keto + fasting again, electrolytes back in a morning drink. Replaces the October 2026 protocol in [[supplement-stack]] (Doctor's Best magnesium glycinate, DM vitamin C, electrolyte tablets). Subject to change. Optional doses in [brackets].
+
+### AM (Fasted)
+
+- **Electrolyte Drink**
+  - California Gold Nutrition Sport Creatine (Creatine Monohydrate) — 5 g
+  - Bad Reichenhaller Jodsalz with fluoride + folic acid (Sodium Chloride) — 2.5 g (≈ 1 000 mg sodium); considering a non-iodised salt
+  - Benessence Potassium Citrate — 1.5 g (≈ 480 mg potassium)
+- Life Extension Acetyl-L-Carnitine — 1 000 mg (2 × 500 mg)
+- Life Extension Citicoline (CDP-Choline) — 500 mg (2 × 250 mg)
+- Now Magnesium Citrate — 100 mg (½ of a 200 mg tablet)
+- supplenatura Rheinland L-Theanin Pure — 200 mg, with the first coffee
+
+### PM (First Meal)
+
+- Life Extension Two-Per-Day Multivitamin (25 mg zinc version) — 2×
+- Life Extension Vitamins D and K with Sea-Iodine — 1 capsule
+- Now Magnesium Citrate — 100 mg (other ½ tablet)
+- Life Extension Super Omega-3 (with sesame lignans & olive extract) — 2 softgels: 2 000 mg fish oil (EPA 700 mg / DHA 500 mg)
+- [supplenatura Rheinland L-Theanin Pure — 200 mg, mostly together with the afternoon redose]
+- [Afternoon energy slump: Life Extension Acetyl-L-Carnitine 500 mg + Life Extension Citicoline 250 mg]
+
+### PM (Pre Workout)
+
+- [Element One Rhodiola Rosea (5 % rosavin, 3 % salidroside) — 500 mg, heavy training days only, rarely]
+- [ESN Crank Pump Pro 2.0, stimulant-free — on hand, not taken in a while]
+
+### PM (Before Bed)
+
+- Now Magnesium Citrate — 400 mg (2 × 200 mg)
+- Natural Elements Bio Ashwagandha KSM-66 — 300 mg extract (30 mg withanolides)
+- Jarrow Formulas Zinc Balance — 15 mg zinc (from 50 mg zinc L-methionine sulfate) + 1 mg copper; considering dropping it, since food (~24 mg) + multivitamin (25 mg) already cover zinc
+- supplenatura Rheinland L-Theanin Pure — 200 mg
+- [Weider Melatonin — 500 µg gummy, only after waking late, to pull bedtime earlier]
+
+---
+
+## Iteration 3 — Simplified (superseded)
 
 Source: former `Areas/Health/Supplement Stack.md`. Pared-back version after cutting the sprawl of Iteration 2.
 
@@ -184,6 +223,8 @@ Source: former `Areas/Health/Daily Supplement Stack.md`. No brand names, nootrop
 ---
 
 ## Evolution notes
+
+- **Iteration 3 → 4** (via the Oct 2026 protocol in [[supplement-stack]]): back to keto + fasting; creatine down to 5 g; potassium citrate instead of chloride; Acetyl-L-Carnitine and Citicoline (now 500 mg) back in the AM; magnesium bisglycinate swapped for Now citrate (600 mg/day); D3 now via Life Extension D+K+Sea-Iodine; Omega-3 now Life Extension Super Omega-3 at the first meal only; new: L-Theanine, Jarrow Formulas Zinc Balance; optional Rhodiola, stim-free pre-workout, low-dose melatonin. Dropped: Vitamin C, Uridine, Boron, Lion's Mane.
 
 - **Iteration 1 → 2**: Thorne multivitamin introduced as full-spectrum base; 5 time-blocks with explicit pre-workout electrolyte + AM fasted + midday electrolyte; new: Aged Black Garlic, Curcumin, Sulforaphane, Acetyl-L-Carnitine in AM. Dropped: NSI-189, CDP-Choline, Alpha-GPC, Phosphatidylserine, NAC.
 - **Iteration 2 → 3**: trimmed back to 3 time-blocks; dropped the Thorne multivitamin in favor of Life Extension Two per Day (PM Before Bed's position eliminated); dropped Aged Black Garlic, Curcumin, Sulforaphane, Acetyl-L-Carnitine (Iteration 2 "too many supplements"); added Uridine Monophosphate.
