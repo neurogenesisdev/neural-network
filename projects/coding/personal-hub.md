@@ -293,7 +293,10 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
   agent `bank_read`; it holds no login and cannot move money. Fetch job installed, not yet
   switched on.
 - Dictation keyboard in the app (0.14, 2026-12-25): "Hub dictation" is a voice keyboard other keyboards can hand over to;
-  it sends the recording to the hub and types the text. Not yet tried on the phone.
+  it sends the recording to the hub and types the text. Works from Unexpected Keyboard's voice key (Luis, 2026-12-25).
+  Tabled: a floating mic button over any keyboard, Gboard included (needs the accessibility permission).
+- Phone readings confirmed 2026-12-25: screen time and Health Connect arrive from GrapheneOS (usage access needs
+  "Allow restricted settings" for the sideloaded app).
 - Parked for a security and maintenance pass after the features: alert on reads of the key
   folder, deny rules for `dev`, an allow-list of trusted vault folders.
 - Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
