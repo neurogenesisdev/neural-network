@@ -42,5 +42,7 @@ Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a 
 ## Open
 
 - Done 2026-12-25: Luis accepted the draft as ADR-0042; ADR-0039 has an "Amended 2026-12-25" line covering NOPASSWD for `dev` and `luis`; the allocator's next free number is ADR-0043. `/etc/sudoers.d/dev-n8nctl` was removed (backup in `/root/`); `sudo -l -U dev` shows only `(ALL) NOPASSWD: ALL`, and `sudo n8nctl status` still works as dev.
+- Cronometer and WHOOP connectors: claude.ai reported 502 for both at session start; minutes later both public hostnames answered 200 and `cloudflared-mcp` had logged no errors that day. Cause unknown; Luis chose to note it and ignore it unless it recurs (recorded in ADR-0043's amendment).
+- Backups checked 2026-12-25 (`measured`): `restic-b2` ran 00:22 with success (111 snapshots in the repo, no `forget` from the host by design — pruning is a laptop step with the separate key, see [[restic-b2-backup]]); `restic-b2-stale`, `hub-backup`, `n8n-db-dump` and `vault-autocommit` all succeeded today; the monthly `restic-b2-check` last ran 2026-12-01 and runs next 2027-01-01.
 - Considered, not implemented on Luis's call: merging `luis` and `dev`. Needs its own plan and record (see ADR-0042, Not decided here).
 - `perplexity connect` would give Perplexity's cloud agent root through `luis` or `dev` (see the ADR-0042 consequences). It hasn't been run.
