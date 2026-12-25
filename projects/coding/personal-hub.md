@@ -283,5 +283,10 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
   in servings, not grams. The hub now tells the agent what each entry added to the day and takes
   out an entry above 2,500 kcal. The agent gets [[hub-agent-guide]] with every message.
 - The morning briefing waits up to three hours for WHOOP to score the night (app 0.12).
+- Device readings built: the phone app (0.13, "Sensors") can hand in Health Connect data and
+  screen time, the laptop its time per program from ActivityWatch (`laptop/hub-screentime`).
+  Not yet tried on either device.
+- Parked for a security and maintenance pass after the features: alert on reads of the key
+  folder, deny rules for `dev`, an allow-list of trusted vault folders.
 - Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
   replacement count starts 2027-01-01.
