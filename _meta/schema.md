@@ -24,7 +24,7 @@ tags: [index]
 | `type` | **Required.** One of the types below. |
 | `tags` | Optional. Only tags listed in [[vocabulary]]; register a new tag there first. |
 | `created` | Set once by the template. Never changed afterwards. |
-| `updated` | Optional. Never bumped automatically; change it only when Luis asks for it. |
+| `updated` | Optional. Agents set it to today's date (`YYYY-MM-DD`, or the note's existing format) when they change a note's content. Not for formatting-only or mechanical bulk edits (link fixes, renames, tag migrations). Changed 2026-12-25 on Luis's instruction; before that it was changed only when Luis asked. |
 | `origin` | Optional. Where the content came from (a person, document, export or session). Does not exist on old notes and is never invented for them. |
 | `evidence` | Optional. How well it is supported: `measured`, `inferred` or `inherited-unverified`. |
 

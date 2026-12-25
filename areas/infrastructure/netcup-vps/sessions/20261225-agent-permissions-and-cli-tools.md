@@ -19,7 +19,7 @@ Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a 
 - `ask` contains only `Bash(ssh *)` and `Bash(git push *)` for `luis` and `dev`.
 - Managed settings: 18 deny rules, unchanged, plus a `PreToolUse` Bash hook, `/usr/local/lib/claude-code/guard.sh` (root:root 0755). dev's own guard hook is gone, and its backup is `~dev/.claude/hooks/guard.sh.bak`.
 - Council 0.1.6 is installed for both users. `vault-drift.service` was run by hand at 12:09: `Result=success`, `check: OK (0.1.6)`.
-- `/opt/infra-tools` is four commits ahead of `origin/main`, not pushed: `95580be` (from earlier), `5e57d08` (0.1.5, which had never been committed), `2ef2427` (0.1.6) and `339204b` (`netcup-vps/claude-managed/`: managed settings, guard hook and `test-guard.sh`, 19 cases, passing against source and installed copy).
+- `/opt/infra-tools` pushed to `origin/main` (`bc8cada..339204b`) after Luis gave `infra-tools-deploy` write access; the first push was refused because the key was read-only. The four commits: `95580be` (from earlier), `5e57d08` (0.1.5, which had never been committed), `2ef2427` (0.1.6) and `339204b` (`netcup-vps/claude-managed/`: managed settings, guard hook and `test-guard.sh`, 19 cases, passing against source and installed copy).
 - Agent CLIs for both users: Claude Code (2.1.357 luis / 2.1.358 dev), Perplexity CLI 2026.12.23, Antigravity CLI `agy` 1.6.4 (for Gemini Neon) and Codex 0.180.0 (for Astra; dev's copy was 0.163.0). Sign-in for each is still for Luis to do.
 - Snapshot `pre-dev-sudo-2026-12-23` in the netcup SCP was taken before the change. The script backup is under `/root/claude-rollout-backup-<date>/`.
 
@@ -42,5 +42,4 @@ Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a 
 ## Open
 
 - ADR-TBD needs a number and acceptance. If accepted, ADR-0039 gets an "Amended" line for `dev` (and for `luis` NOPASSWD, which is still open from 2026-10-23).
-- `/opt/infra-tools` push is pending Luis's go.
 - `perplexity connect` would give Perplexity's cloud agent root through `luis` or `dev` (see the ADR-TBD consequences). It hasn't been run.

@@ -148,8 +148,8 @@ calendar, briefing. Other features are added when I miss them in use.
 
 ### Records and housekeeping
 
-- [ ] Commit the work since 2026-12-19: 45 files open in the repo on top of `8868abf`
-      (2026-12-25). The live releases contain this uncommitted work.
+- [ ] Commit the work since 2026-12-19, open in the repo on top of `8868abf`. The live releases
+      contain this uncommitted work.
 - [ ] Decision record (ADR-TBD) for the stack and the changes from the first plan, the sudo
       change included.
 - [ ] [[fdr-004-business-identity-on-neurogenesis-dev|FDR-004]] point 4 checked against Proton
@@ -276,6 +276,8 @@ December 2026 up to the 25th, from the hub's own records (its count, not the pro
 - Events: "could not be looked up" in the app. Cause: the model's list was cut off at its
   output limit. Limit raised, look-up made daily; 36 events found afterwards, reaching to
   6 January.
-- App 0.11: the habits and tasks widgets open their own screen on a tap on the title.
+- App 0.11: the habits and tasks widgets open their own screen on a tap on the title; confirmed
+  on the phone.
 - Briefing, check-in and widgets confirmed working on the phone. Sudo for `dev` stays.
-- Habit list reworked; daily logging starts; the 14-day replacement count starts 2027-01-01.
+- Planned, not yet done: rework the habit list; daily logging starts with it; the 14-day
+  replacement count starts 2027-01-01.

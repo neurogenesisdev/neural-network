@@ -1,7 +1,7 @@
 ---
 type: index
 device: netcup-vps
-updated: 2026-09-12
+updated: 2026-12-25
 tags: [index]
 ---
 

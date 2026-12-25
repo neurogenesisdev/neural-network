@@ -1,7 +1,7 @@
 ---
 type: index
 device: netcup-vps
-updated: 2026-09-12
+updated: 2026-12-25
 tags: [index]
 ---
 
@@ -135,7 +135,7 @@ Pre-merge copies kept until ≥ 2026-11-22 ([[vault-merge-2026-10]]): `/srv/vaul
 
 ## /opt/infra-tools
 
-A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`, on `main`. As of 2026-12-25 (`measured`) it is **four commits ahead of `origin/main`** and not pushed: `95580be` (apply-tiers single tier), `5e57d08` (council 0.1.5 and the apply-tiers root trees, deployed on 2026-12-18 but never committed), `2ef2427` (council 0.1.6) and `339204b` (`netcup-vps/claude-managed/`: managed settings and guard hook). It is the home of everything executable ([[adr-0040-vault-merge-and-agent-council|ADR-0040]] §4):
+A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`, on `main`. Level with `origin/main` again since 2026-12-25 (`measured`, push `bc8cada..339204b`), which carried four commits: `95580be` (apply-tiers single tier), `5e57d08` (council 0.1.5 and the apply-tiers root trees, deployed on 2026-12-18 but never committed), `2ef2427` (council 0.1.6) and `339204b` (`netcup-vps/claude-managed/`: managed settings and guard hook). It is the home of everything executable ([[adr-0040-vault-merge-and-agent-council|ADR-0040]] §4):
 
 - `claude/` — the agent council (agents, skills, hooks, `install.sh`, evals, tests), version 0.1.6 since 2026-12-25. 0.1.6 reduces the fragment's `ask` to `ssh` and `git push`, so the installer no longer adds the old rules back and `--check` passes. Installed and checked clean for `luis` and `dev` (`vault-drift.service` run by hand at 12:09, `Result=success`).
 - `vault/apply-tiers.sh` — the tier script above.
@@ -154,7 +154,7 @@ A clone of the private `neurogenesisdev/infra-tools` repository, owned by `luis`
 | `/var/lib/vault-git` (as `luis`) | `neurogenesisdev/neural-network` (the vault) | `vault-deploy`, write, via SSH host alias `github-vault` (since 2026-10-28) |
 | `~luis/src/obsidian-remote-mcp` | `neurogenesisdev/obsidian-remote-mcp` (private): the connector fork, branch `local/netcup` and tag `v1.5.0` | `obsidian-mcp-deploy`, write, via SSH host alias `github-obsidian-mcp` (since 2026-10-30) |
 
-`~dev/code` holds only that one repository. Whether each key has write access on GitHub was not checked from here. Codex runs as `dev` with the AppArmor profile `/etc/apparmor.d/codex-bwrap`. Whether that profile still fits the newer build was not rechecked (`inherited-unverified`).
+`~dev/code` holds only that one repository. Whether each key has write access on GitHub was not checked from here, with one exception: `infra-tools-deploy` was read-only until 2026-12-25 (`git push` refused with "The key you are authenticating with has been marked as read only"). Luis then gave it write access, and the push succeeded the same day (`measured`). Codex runs as `dev` with the AppArmor profile `/etc/apparmor.d/codex-bwrap`. Whether that profile still fits the newer build was not rechecked (`inherited-unverified`).
 
 **Agent CLIs** (`measured` 2026-12-25), the same set for `luis` and `dev`: Claude Code 2.1.357 / 2.1.358, Perplexity CLI 2026.12.23 (`~/.local/bin/perplexity`, signed installer), Antigravity CLI `agy` 1.6.4 (`~/.local/bin/agy`, for Gemini Neon) and Codex 0.180.0 (npm under mise Node 22; dev's copy was 0.163.0). Perplexity and `agy` update themselves. The `agy` installer added a PATH block to `~luis/.zshrc` and `~luis/.profile`. Sign-in is still pending. `perplexity connect` hasn't been run, and it would give Perplexity's cloud agent root through sudo.
 

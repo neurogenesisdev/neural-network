@@ -18,7 +18,7 @@ Write whole files atomically, and coordinate edits to a shared note so no update
 Check the index before creating a note: one subject, one note, updated in place.
 Never create -v2 or -new copies. Ask before deleting, renaming or moving a note, or adding a top-level folder.
 Prefer archive/ or .trash/ to deletion. Never mass-rename in a live vault.
-After writing, update the curated _index.md row. Never bump `updated` automatically; leave created/updated alone.
+After writing, update the curated _index.md row. When you change a note's content, set `updated` to today; never change `created`.
 New notes follow _templates/ and _meta/schema.md: type is required, tags are optional. Old notes are not backfilled.
 Tags come from _meta/vocabulary.md. Register a new controlled tag there before using it.
 Link by bare name when it is unique, otherwise by vault-relative path. Keep headings, aliases and the real target.
