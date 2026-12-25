@@ -1,26 +1,29 @@
 ---
 type: decision
-id: ADR-TBD
-status: proposed  # applied 2026-12-25 on Luis's go in session; number and acceptance are his
+id: ADR-0042
+status: accepted  # accepted by Luis 2026-12-25 in session
 impact: high
 provenance: measured
 device: netcup-vps
 constrains: [sudo, claude-code, council, dev, luis]
 stale: false
 created: 2026-12-25T12:30:00Z
-updated: 2026-12-25T12:30:00Z
+updated: 2026-12-25
 last_verified: 2026-12-25
 commit: pending
 supersedes:
+amends: [ADR-0039]
 superseded_by:
 tags: [decision, sudo, claude-code, agents, council, security]
 ---
 
-# ADR-TBD — Full passwordless sudo for the agent principals; auto mode as the main guard
+# ADR-0042 — Full passwordless sudo for the agent principals; auto mode as the main guard
 
 ## Summary
 
-`dev` gets `NOPASSWD: ALL` like `luis`. Every Claude Code agent on the host runs in auto mode, and only `ssh` and `git push` still prompt. A root-owned guard hook in the managed settings blocks lock-out and wipe patterns. This contradicts ADR-0039 §2, which gives `dev` no sudo.
+`dev` gets `NOPASSWD: ALL` like `luis`. Every Claude Code agent on the host runs in auto mode, and only `ssh` and `git push` still prompt. A root-owned guard hook in the managed settings blocks lock-out and wipe patterns. This amends ADR-0039 §2, which gave `dev` no sudo and `luis` password sudo.
+
+Accepted by Luis on 2026-12-25 (`luis`): the changes of 2026-12-23 and 2026-12-25 stay.
 
 ## Context
 
@@ -36,7 +39,8 @@ Give `dev` full passwordless sudo (`/etc/sudoers.d/dev-all`), run every Claude C
 
 What is in place (`measured` 2026-12-25):
 
-- `/etc/sudoers.d/dev-all`: `dev ALL=(ALL) NOPASSWD: ALL` (root, 0440, `visudo -c` clean). `dev-n8nctl` stays and is now redundant.
+- `/etc/sudoers.d/dev-all`: `dev ALL=(ALL) NOPASSWD: ALL` (root, 0440, `visudo -c` clean). `/etc/sudoers.d/dev-n8nctl` was removed the same day as redundant (backup in `/root/claude-rollout-backup-2026-12-25-dev-n8nctl`); `/usr/local/sbin/n8nctl` stays as a shortcut, run with `sudo n8nctl …`.
+- `luis` keeps `NOPASSWD: ALL` (`/etc/sudoers.d/luis-nopasswd`, since 2026-10-23). This record makes it policy; ADR-0039's password sudo for `luis` no longer applies.
 - `MODE=auto` in every `claude-agent` env file (`luis`: `sys`; `dev`: `vault`, `dev`, `dev-hub`), plus `defaultMode: auto` in both users' settings.
 - `ask` = `Bash(ssh *)`, `Bash(git push *)` for both users. This comes from council 0.1.6, whose fragment was reduced to match, so the installer doesn't put the old rules back and the nightly drift check passes.
 - `/etc/claude-code/managed-settings.json` keeps its 18 deny rules and adds a `PreToolUse` Bash hook, `/usr/local/lib/claude-code/guard.sh` (root:root 0755). It blocks `tailscale down|logout`, stopping, disabling, masking or killing `ssh`/`sshd`/`tailscaled`, `nft flush|delete ruleset|table`, `ufw disable|reset`, recursive `rm` of `/` and top-level directories or a home directory, `userdel`/`deluser`, `passwd` for root/luis/dev, `mkfs`, `wipefs`, `dd of=/dev/…`, redirects to block devices, `git push --force|-f`, recursive `chmod`/`chown` on `/etc`, `/usr`, `/srv` or `/home`, and redirects into `/etc/sudoers`. dev's own per-user guard hook was removed, since the managed one replaces it.
@@ -60,6 +64,10 @@ What is in place (`measured` 2026-12-25):
 - The root-owned protections in the vault (`.claude/` as `root:vault`, the git hooks in `/var/lib/vault-git`) no longer stop `dev` at the kernel level.
 - Recovery depends on the netcup VNC console, snapshots and restic. The guard only catches the obvious lock-out commands. A bad sshd config, PAM change or netplan file can still lock the host.
 - Any other tool running as `luis` or `dev` inherits root without Claude Code's checks. For example, `perplexity connect` (installed 2026-12-25) would let Perplexity's cloud agent run commands here.
+
+### Not decided here
+
+Merging `luis` and `dev` into one user is a consideration, not part of this decision. Luis chose on 2026-12-25 not to implement it yet. It would touch the `mcpread` bind mount and ACL on `~dev/code`, the agent units and env files, Claude and Codex logins, deploy keys, the `codex-bwrap` AppArmor profile, the managed-settings paths, `AllowUsers` and the drift check, so it needs its own plan and record. The service users (`n8n`, `mcpread`, `cronomcp`, `whoopmcp`, `hub`, `proton-bridge`, `cloudflared`) keep their separation.
 
 ## Revisit when
 

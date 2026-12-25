@@ -11,10 +11,11 @@ device: netcup-vps
 constrains: devenv, spec/ssh, spec/backups, automations
 stale: false
 created: 2026-10-18T13:00:00Z
-updated: 2026-10-19T01:00:00Z
+updated: 2026-12-25
 last_verified: 2026-10-19
 commit: pending
 supersedes: ADR-0035 (§1 principals, §2 egress, §3 sandbox), ADR-0036 (Hermes retired), ADR-0037 (read-only endpoint → read-write)
+amended_by: ADR-0042 (2026-12-25, sudo)
 amends: ADR-0021 (root holds everything → now luis + dev), ADR-0024 (Debian → Ubuntu 26.04 LTS), ADR-0034 (credential table rewritten)
 superseded_by:
 tags: [decision, rebuild, ubuntu, claude-code, remote-control, obsidian, n8n, containment, credentials, phone]
@@ -25,6 +26,7 @@ tags: [decision, rebuild, ubuntu, claude-code, remote-control, obsidian, n8n, co
 - **Status:** proposed 2026-10-18, decided after a day of design review (three research passes, practitioner survey, failure-mode survey, grilling); **accepted 2026-10-19** after the rebuild (Phases 0–7 of `runbooks/rebuild-2026-10.md`) and the verification block passed.
 - **Provenance:** measured 2026-10-19. Deviations from the text below, as built: `n8n` is a normal uid (1002) with nologin rather than a system user (subuids auto-allocated); the vault root carries a *default* ACL `g:vault:rwX` so folders created by Sync inherit the content-folder mode; `n8n` Quadlets are auto-started by their `[Install]` sections (no `enable`); the `auto-*` timers were **not** recreated (unread output — see §6); the master vault is **`neural-network`** absorbing infra-docs and freelance-practice, not the reverse; `/srv/vault` currently holds `infra-docs` until the merge. Codex's bwrap sandbox needed an AppArmor `userns` profile on 26.04 (`/etc/apparmor.d/codex-bwrap`). Everything else is as written.
 - **Amended 2026-10-21:** renumbered ADR-0038 → ADR-0039 (erratum, vault merge step 4). ADR-0038 had already been assigned on 2026-09-21 to [[20260921-neurogenesis-dev-i18n-routing|the neurogenesis.dev i18n routing decision]], which keeps that number. This record was accepted under the duplicate ID; `legacy_id: ADR-0038` keeps old mentions searchable. The Decision and Rationale text is unchanged.
+- **Amended 2026-12-25:** [[adr-tbd-full-sudo-for-agent-principals|ADR-0042]] replaces the sudo rules in §2 and the threat table. `dev` has `NOPASSWD: ALL` (`/etc/sudoers.d/dev-all`), so the `n8nctl` sudoers line was removed and "Injected `dev` session can `sudo`?" is now **yes**. `luis` has `NOPASSWD: ALL` (since 2026-10-23), not password sudo. The admin lane is the always-on `sys` agent in auto mode, not short `sudo -i` bursts. Containment between `luis` and `dev` now rests on Claude Code (auto mode, managed deny rules, the managed guard hook, council scopes), not on the kernel. The verification lines `sudo -n true` (expect 1) and `sudo whoami → refused` no longer apply. The other principals and the rest of the text are unchanged.
 
 ## Summary
 

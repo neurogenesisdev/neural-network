@@ -10,7 +10,7 @@ tags: [session, claude-code, sudo, council, agents, tooling]
 
 # 2026-12-23/25: agent permissions loosened, council 0.1.6, four agent CLIs
 
-Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a file under the managed deny list (`~/.claude/settings.json`, council install, `/etc/claude-code/`) himself, from scripts the session wrote. Decision draft: [[../decisions/adr-tbd-full-sudo-for-agent-principals|ADR-TBD: full sudo for agent principals]].
+Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a file under the managed deny list (`~/.claude/settings.json`, council install, `/etc/claude-code/`) himself, from scripts the session wrote. Decision: [[../decisions/adr-tbd-full-sudo-for-agent-principals|ADR-0042: full sudo for agent principals]], accepted by Luis the same day.
 
 ## End state (`measured` 2026-12-25)
 
@@ -41,5 +41,6 @@ Run from the `sys` lane (luis) on Luis's go. Luis ran every step that touches a 
 
 ## Open
 
-- ADR-TBD needs a number and acceptance. If accepted, ADR-0039 gets an "Amended" line for `dev` (and for `luis` NOPASSWD, which is still open from 2026-10-23).
-- `perplexity connect` would give Perplexity's cloud agent root through `luis` or `dev` (see the ADR-TBD consequences). It hasn't been run.
+- Done 2026-12-25: Luis accepted the draft as ADR-0042; ADR-0039 has an "Amended 2026-12-25" line covering NOPASSWD for `dev` and `luis`; the allocator's next free number is ADR-0043. `/etc/sudoers.d/dev-n8nctl` was removed (backup in `/root/`); `sudo -l -U dev` shows only `(ALL) NOPASSWD: ALL`, and `sudo n8nctl status` still works as dev.
+- Considered, not implemented on Luis's call: merging `luis` and `dev`. Needs its own plan and record (see ADR-0042, Not decided here).
+- `perplexity connect` would give Perplexity's cloud agent root through `luis` or `dev` (see the ADR-0042 consequences). It hasn't been run.
